@@ -1,0 +1,11 @@
+\chapter{INTRODUÇÃO}
+\label{chap:introducao}
+
+A forma \textit{Static Single Assignment} (SSA), ou Atribuição Única Estática, é uma representação intermediária fundamental em compiladores modernos, 
+facilitando diversas otimizações como propagação de constantes e eliminação de código morto \cite{dorneles2023compiladores}. 
+A principal característica da SSA é que cada variável é definida exatamente uma vez no código.
+
+Para converter um programa tradicional para SSA, é necessário inserir funções especiais chamadas funções $\phi$ (phi) em pontos de convergência do fluxo de controle, 
+onde diferentes definições de uma mesma variável podem alcançar um bloco básico. O algoritmo padrão para realizar essa tarefa de forma eficiente 
+foi proposto por Cytron et al. \cite{cytron1991efficiently}. Este relatório detalha o funcionamento desse algoritmo, explorando conceitos-chave como dominadores 
+e fronteiras de dominância.

@@ -1,0 +1,598 @@
+\chapter{hipermídias adaptativas}
+
+O presente capítulo tem como objetivo estabelecer a fundamentação teórica que sustenta o desenvolvimento deste trabalho. 
+Inicialmente, apresenta-se um breve histórico e a definição de hipermídia, diferenciando-a de sistemas convencionais.
+
+Na sequência, o estudo aprofunda-se no conceito de Hipermídia Adaptativa (HA), que é o pilar central desta pesquisa. Serão analisados os métodos e técnicas que permitem a um sistema hipermídia adaptar-se ao usuário, 
+com foco nos modelos de Adaptação de Conteúdo e Adaptação de Navegação.
+
+\section{Hipermídias}
+
+Conforme \cite{hypermediasystems}, pode-se traçar o início da ideia no clássico artigo de Vannevar Bush \cite{bush1945we}; 
+Ali, há a introdução do conceito seminal de hipermídia cuja manifestação ocorre no dispositivo teórico chamado \textit{Memex}, 
+que funcionava como uma extensão da memória humana, permitindo a ligação associativa de informações:
+
+\begin{citacao}
+Um MEMEX é um dispositivo que permitirá a uma pessoa armazenar todos os seus livros, arquivos, e comunicações,
+ e que é mecanizado de tal forma que poderá ser consultado com grande velocidade e flexibilidade. 
+ Na verdade, seria um suplemento ampliado e íntimo de sua memória. [...] Isto representa um próximo passo para a indexação associativa, 
+ cuja ideia básica consiste em possibilitar que cada um dos elementos selecione ou busque outro elemento automaticamente e imediatamente. 
+ Esta é a característica essencial do MEMEX. \cite{bush_hipertextus_vol14}.
+ \footnote{Original: ``A memex is a device in which an individual stores all his books, 
+ records, and communications, 
+ and which is mechanized so that it may be consulted with exceeding speed and flexibility.
+  It is an enlarged intimate supplement to his memory. [...] 
+  It affords an immediate step, however, 
+  to associative indexing, the basic idea of which is a provision whereby any item may be caused at will to select immediately and automatically another. 
+  This is the essential feature of the memex. \cite{bush1945we}''}
+\end{citacao}
+
+Porém, foi em 1965 que pela primeira vez os termos hipermídia e hipertexto vieram à luz, no artigo de Ted Nelson \cite{nelson1965complex} sobre a 
+estrutura interna do projeto Xanadu:
+
+\begin{citacao}
+Permitam-me introduzir a palavra "hipertexto" para significar um corpo de material escrito ou pictórico interconectado de uma forma tão complexa que 
+não poderia ser convenientemente apresentado ou representado em papel. 
+Ele pode conter resumos, ou mapas de seus conteúdos e suas inter-relações;
+ pode conter anotações, adições e notas de rodapé de estudiosos que o examinaram. 
+ Permitam-me sugerir que tal objeto e sistema, devidamente projetado e administrado, poderia ter grande potencial para a educação, 
+ aumentando o leque de escolhas do estudante, seu senso de liberdade, sua motivação e sua compreensão intelectual.
+
+[...]Filmes, gravações de som e gravações de vídeo também são sequências lineares [...] O hiperfilme -- um filme navegável ou de sequência variável -- 
+é apenas uma das possíveis hipermídias que exigem nossa atenção (Tradução nossa).
+\footnote{Original: ``Let me introduce the word "hypertext" to mean a body of written or pictorial
+material interconnected in such a complex way that it could not conveniently
+be presented or represented on paper. It may contain sunmmries, or maps of its
+contents and their interrelations; it may contain annotations, additions and footnotes 
+from scholars who have examined it. Let me suggest that such an object and
+system, properly designed and administered, could have great potential for education, 
+increasing the student's range of choices, his sense of freedom, his motivation, and his intellectual grasp. 
+[...]Films, sound recordings, and video recordings are also linear strings [...]
+The hyperfilm-- a browsable or vari-sequenced movie-- is only one of the possible hypermedia that require our attention.
+ \cite{nelson1965complex}''}
+\end{citacao}
+
+Embora Nelson tenha introduzido ambos os termos, eles são frequentemente utilizados de forma intercambiável.
+A distinção fundamental, como apontado por \citeonline{hall2012rethinking}, é que o hipertexto,
+em seu sentido estrito, aplica-se apenas a sistemas baseados em texto; a hipermídia é simplesmente a extensão do hipertexto para incluir dados multimídia, 
+como áudio e vídeo \cite{hall2012rethinking}.
+
+A visão de Nelson e Bush só começou a se materializar comercialmente com o advento 
+dos computadores pessoais. Os primeiros produtos notáveis a chegarem ao mercado 
+foram o Hyperties e o Guide. O Guide, desenvolvido por Peter Brown, foi lançado 
+comercialmente em 1986 para a plataforma Macintosh \cite{hall2012rethinking}.
+
+Contudo, o evento que mais popularizou o hipertexto foi o lançamento do HyperCard (Figura 1) 
+pela Apple em 1987 \cite{hall2012rethinking}. A Apple tomou a decisão estratégica de 
+distribuir o HyperCard gratuitamente com cada Macintosh vendido, introduzindo o 
+conceito a um público massivo \cite{hall2012rethinking}. O modelo do HyperCard, 
+baseado em "pilhas" (\textit{stacks}) e "cartões" (\textit{cards}) com botões e links 
+do tipo "goto", tornou-se a norma de design para a interação hipermídia na época 
+\cite{hall2012rethinking}.
+
+% --- Início do Bloco da Figura ---
+\begin{figure}[!ht]
+	\caption{Exemplo Apple Hypercard 2.4}
+	\centering 
+	\label{fig:hypercard-example} % Crie um rótulo único
+	\UCSfigura {}{ 
+		% Insira o caminho para a imagem que você baixou
+		\includegraphics[width = 0.75\textwidth]{figuras/hypercard_apple.jpg}
+		}{ 	
+		% Formate a fonte conforme o exemplo da documentação
+		\fonte{Disponível em: <https://www.macintoshrepository.org/2632-hypercard-2-4>. Acesso em: 4 nov. 2025} 
+		}
+\end{figure} 
+% --- Fim do Bloco da Figura ---
+
+
+Paralelamente, o conceito de hipermídia foi aplicado em escala global com o 
+desenvolvimento da \textbf{World Wide Web (WWW)} por Tim Berners-Lee no CERN, 
+a partir de 1989 \cite{hall2012rethinking}. O sucesso da Web foi impulsionado 
+por seus protocolos abertos (HTTP e HTML) e pela facilidade de uso 
+proporcionada por navegadores gráficos como o Mosaic \cite{hall2012rethinking}.
+
+Este novo sistema girava em torno de uma hipermídia central, o HTML (Figura 2), que 
+funcionava como um sistema de publicação de documentos interligados. 
+Conforme \cite{hypermediasystems}, o HTML foi inicialmente concebido 
+como uma hipermídia somente de leitura:
+
+\begin{citacao}
+O sistema que Berners-Lee, Fielding e muitos outros haviam criado girava em torno de uma hipermídia: o HTML. 
+O HTML começou como uma hipermídia apenas de leitura, 
+usada para publicar documentos acadêmicos. Estes documentos eram ligados entre si por meio de \textit{tags} âncora que criavam \textit{hyperlinks} entre eles, 
+permitindo aos usuários navegar rapidamente entre os documentos (Tradução nossa).
+\footnote{Original: ``The system that Berners-Lee, Fielding and many others had created revolved around
+a hypermedia: HTML. HTML started as a read-only hypermedia, used to publish (at
+first) academic documents. These documents were linked together via anchor tags
+which created hyperlinks between them, allowing users to quickly navigate between
+documents. \cite{hypermediasystems}''}
+\end{citacao}
+
+\begin{figure}[!ht]
+    \caption{O modelo de navegação hipermídia na WWW através do protocolo HTTP.}
+    \centering 
+    \label{fig:html_example}  % <-- Este é o rótulo da sua figura
+    \UCSfigura {}{ 
+        \includegraphics[width = 0.75\textwidth]{figuras/html_exemplo.png}
+        }{
+        \fonte{Adaptado de \cite{hypermediasystems}.}
+    }
+\end{figure}
+
+\section{Hipermídias Adaptativas}
+
+Embora a hipermídia, como a World Wide Web, tenha revolucionado o acesso à informação, 
+a sua implementação tradicional padece de uma limitação fundamental: a sua natureza estática. 
+Sistemas de hipermídia tradicionais oferecem o mesmo conteúdo e os mesmos links para todos os usuários \cite{brusilovsky2001adaptive}. 
+Esta abordagem é frequentemente descrita como \textit{one-size-fits-all}.
+
+Assim, um sistema hipermídia tradicional falha em reconhecer a diversidade do seu público, 
+ apresentando o mesmo conteúdo e os mesmos links para usuários com diferentes níveis de conhecimento, 
+ interesses e objetivos \cite{brusilovsky1996methods, brusilovsky2001adaptive, palazzo2000modelos}. 
+ Tais usuários são tratados de forma idêntica \cite{brusilovsky1996methods}. ilustra-se esta problemática com clareza:
+
+\begin{citacao}
+Por exemplo, um sistema tradicional de hipermídia educacional apresentará a 
+mesma explicação estática e sugerirá a mesma próxima página para estudantes 
+com objetivos educacionais e conhecimento do assunto amplamente distintos. 
+Similarmente, uma enciclopédia eletrônica estática apresentará a 
+mesma informação e o mesmo conjunto de links para artigos relacionados para leitores com diferentes 
+conhecimentos e interesses 
+(Tradução nossa).
+\footnote{Original: ``For example, a traditional educational hypermedia system will present the same static 
+explanation and suggest the same next page to students with widely differing educational goals and knowledge of the subject. 
+Similarly, a static electronic encyclopedia will present the same information and same set of links to related articles to readers with different knowledge and interests.
+ \cite{brusilovsky2001adaptive}''}
+\end{citacao}
+
+Este descompasso entre a informação estática e o usuário dinâmico pode levar a problemas de usabilidade, como a sobrecarga cognitiva 
+(excesso de informação irrelevante) ou a desorientação em um hiperespaço por vezes caótico \cite{palazzo2000modelos}. 
+Para solucionar estas limitações, surge o campo da Hipermídia Adaptativa: uma área de pesquisa na interseção da hipermídia com a modelagem do usuário 
+\cite{brusilovsky2001adaptive, brusilovsky1996methods}. O objetivo é personalizar a interação, tornando o sistema dinâmico:
+
+\begin{citacao}
+Hipermídia Adaptativa (HA) é a área da ciência da computação que se ocupa do estudo e desenvolvimento de sistemas, arquiteturas, 
+métodos e técnicas capazes de promover a adaptação de hiperdocumentos e hipermídia em geral às expectativas, necessidades, 
+preferências e desejos de seus usuários. \cite{palazzo2000modelos}
+\end{citacao}
+
+\begin{figure}[!ht]
+    \caption{Espaços de Adaptação em Hipermídia Adaptativa Clássica.}
+    \centering
+    \label{fig:espacos-adaptacao}
+    \UCSfigura {}{
+        \includegraphics[width=0.9\textwidth]{figuras/modelo_ha.png}
+    }{
+        \fonte{Adaptado de \cite{brusilovsky1996methods}.}
+    }
+\end{figure}
+
+
+Por fim, para que um sistema seja considerado de Hipermídia Adaptativa, ele deve satisfazer a três critérios básicos \cite{brusilovsky1996methods, palazzo2000modelos}:
+\begin{enumerate}
+    \item Ser um sistema de hipertexto ou hipermídia;
+    \item Possuir um Modelo do Usuário;
+    \item Ser capaz de adaptar a hipermídia utilizando este modelo.
+\end{enumerate}
+
+
+\subsection{Modelagem do Usuário}
+\label{sec:modelagem_usuario}
+
+Como estabelecido na seção anterior, o que diferencia a Hipermídia Adaptativa (HA) é sua capacidade de se moldar ao usuário. 
+O componente que torna essa adaptação possível é o Modelo do Usuário. 
+Este modelo é a característica distintiva de qualquer sistema adaptativo \cite{brusilovsky2007user}.
+
+A modelagem do usuário é o processo de coletar dados do indivíduo e utilizá-los para construir uma representação de suas características essenciais 
+\cite{brusilovsky1996methods}. Em termos simples, o modelo do usuário é a fonte de conhecimento que o sistema possui sobre o indivíduo; 
+uma base de dados persistente que armazena informações sobre seus objetivos, preferências, conhecimento e interesses 
+\cite{brusilovsky2001adaptive, garlatti2004adaptation, palazzo2000modelos}.
+
+Conforme \citeonline{brusilovsky2007user}, o modelo do usuário é essencial para o sistema realizar o efeito adaptativo:
+
+\begin{citacao}
+O modelo de usuário é uma representação de informações sobre um usuário individual 
+que é essencial para que um sistema adaptativo forneça o efeito de adaptação, 
+ou seja, para se comportar de forma diferente para diferentes usuários. [...] 
+Para criar e manter um modelo de usuário atualizado, 
+um sistema adaptativo coleta dados para o modelo de usuário a partir de várias fontes, que podem incluir a observação implícita da interação do usuário 
+e a solicitação explícita de entrada direta do usuário. 
+Este processo é conhecido como modelagem de usuário (Tradução nossa).\footnote{Original: ``The user model is a representation of information about an individual user that is essential for an adaptive system to provide the adaptation effect, i.e., 
+to behave differently for different users. [...] To create and maintain an up-to-date user model,
+ an adaptive system collects data for the user model from various sources that may 
+ include implicitly observing user interaction and explicitly requesting direct input from the user. 
+ This process is known as user modeling. \cite{brusilovsky2007user}''}
+\end{citacao}
+
+\noindent O ciclo de adaptação (Figura 3) é, portanto, totalmente dependente deste modelo.
+
+Embora o conceito de modelagem do usuário seja central, sua implementação em sistemas de hipermídia apresenta um desafio específico: 
+a dificuldade em obter dados confiáveis automaticamente. 
+Em sistemas de diálogo ou tutores inteligentes tradicionais, a entrada do usuário é rica (respostas a problemas, comandos explícitos). 
+Em hipermídia, a entrada é pobre.
+
+\citeonline{brusilovsky1996methods} aponta esta dificuldade, afirmando que a observação do usuário em hipermídia fornece informações insuficientes para a modelagem:
+
+\begin{citacao}
+A única informação sobre as ações do usuário que o sistema pode registrar é o caminho do usuário 
+pelo hiperespaço e o tempo gasto em cada nó. [...] 
+o facto do usuário ter visitado uma página várias vezes ou gasto um tempo razoável nela não garante sequer que o usuário leu atentamente o seu conteúdo. 
+Este tipo de informação não é confiável e não pode ser usado como a única fonte para construir o modelo de
+ usuário (Tradução nossa).\footnote{Original: ``The only information about the user's actions which the system can record is 
+ the user's path through the hyperspace and the time spent on each node. [...] 
+the fact that the user has visited a page several times or spent reasonable 
+time on it does not even guarantee that the user attentively read its content. 
+This kind of information is not reliable and can not be used as the only source for building the user model. \cite{brusilovsky1996methods}''}
+\end{citacao}
+
+\noindent \citeonline{palazzo2000modelos} reforça esta visão, afirmando que "a observação da ação do usuário não oferece elementos suficientes para a sua modelagem" \cite[p. 33]{palazzo2000modelos}, 
+pois o caminho percorrido e o tempo gasto no nodo são "insuficientes para a produção de um modelo confiável" \cite[p. 33]{palazzo2000modelos}.
+
+Dado que a modelagem puramente automática (implícita) em hipermídia é inerentemente não confiável, os sistemas de HA devem recorrer a fontes adicionais de informação, 
+muitas vezes envolvendo o usuário diretamente no processo \cite{brusilovsky1996methods}. Isso é conhecido como Modelagem Colaborativa de Usuário.
+
+Alguns componentes do modelo, como o histórico de navegação, podem ser deduzidos pelo sistema, mas outros, como as preferências, não. Conforme \citeonline{palazzo2000modelos},
+ "alguns componentes do modelo do usuário, tais como sua história e preferências, não podem em absoluto ser deduzidos e precisam ser fornecidos diretamente pelo usuário" \cite[p. 33]{palazzo2000modelos}.
+
+Esta aquisição de dados pode ocorrer de múltiplas formas, como ilustrado na \autoref{fig:collaborative-modeling}. 
+O sistema pode coletar dados da aplicação, mas também pode receber informações explícitas do próprio usuário
+ou de um administrador \cite{brusilovsky1996methods}.
+
+\begin{figure}[!ht]
+    \caption{Modelagem Colaborativa do Usuário em Hipermídia Adaptativa.}
+    \centering
+    \label{fig:collaborative-modeling}
+    \UCSfigura {}{ 
+        \includegraphics[width=0.9\textwidth]{figuras/collaborative_usermodeling.png} 
+    }{
+        \fonte{\cite{brusilovsky1996methods}}
+    }
+\end{figure}
+
+
+Assim, um modelo de usuário é composto por um conjunto de características que representam o indivíduo. A literatura em HA, 
+notavelmente \citeonline{palazzo2000modelos} e \citeonline{brusilovsky2007user}, 
+identifica um conjunto central de características que podem ser modeladas.:
+
+\begin{alineas}
+    \item \textbf{Conhecimento:} É a característica mais importante para sistemas educacionais (AES) e de hipermídia adaptativa (AHS) 
+    \cite{palazzo2000modelos, brusilovsky2007user}. Representa o conhecimento do usuário sobre o assunto (o domínio). 
+    É uma característica dinâmica, 
+    pois o sistema deve ser capaz de "reconhecer as modificações produzidas no conhecimento do usuário para atualizar adequadamente o seu modelo" \cite[p. 32]{palazzo2000modelos}.
+    
+    \item \textbf{Interesses:} Representa os interesses de longo prazo do usuário. 
+    Nos últimos anos, os interesses têm competido com o conhecimento como a característica mais importante a ser modelada, 
+    especialmente em sistemas de informação e recomendação \cite{brusilovsky2007user}.
+    
+    \item \textbf{Objetivos:} Representa o propósito imediato do usuário no sistema. 
+    É a característica mais volátil, podendo mudar várias vezes dentro da mesma sessão \cite{palazzo2000modelos, brusilovsky2007user}. 
+    Responde à pergunta: "O que exatamente [o usuário] deseja obter dele?" \cite[p. 32]{palazzo2000modelos}.
+    
+    \item \textbf{Background e História:} \textit{Background}
+    refere-se à experiência prévia do usuário fora do domínio principal do sistema (ex: profissão) \cite{brusilovsky2007user, palazzo2000modelos}. 
+    \textit{Experiência}, por outro lado, denota a familiaridade do usuário com a própria estrutura e navegação do sistema hipermídia \cite{palazzo2000modelos}.
+    
+    \item \textbf{Preferências e Traços Individuais:} 
+    São características estáveis que definem o indivíduo. As \textit{Preferências} geralmente não podem ser deduzidas e precisam ser declaradas pelo usuário \cite[p. 32-33]{palazzo2000modelos, garlatti2004adaptation}. Os \textit{Traços Individuais} incluem estilos cognitivos (ex: holista/serialista) e estilos de aprendizagem \cite{brusilovsky2007user}.
+\end{alineas}
+
+
+\subsection{Métodos de Adaptação de Conteúdo}
+\label{sec:metodos_conteudo}
+
+A adaptação de conteúdo, também conhecida como apresentação adaptativa, foca em como a informação textual ou multimídia é apresentada em uma página específica. O objetivo é ajustar o que o usuário vê com base em seu conhecimento, objetivos ou preferências \cite{brusilovsky1996methods, brusilovsky2001adaptive}. Conforme destacado em \cite{de1999aham}, pode ser desejável apresentar a informação de diferentes maneiras, dependendo das características de cada usuário \cite[p. 2]{de1999aham}.
+
+Os principais métodos para realizar a adaptação de conteúdo incluem:
+\begin{alineas}
+    \item \textbf{Explicações Adicionais:} Este é um dos métodos mais comuns e intuitivos \cite{brusilovsky1996methods}. A ideia central é gerenciar a visibilidade da informação com base no modelo do usuário. Detalhes técnicos complexos podem ser ocultados de usuários iniciantes, pois eles poderiam não compreendê-los. Inversamente, explicações introdutórias, essenciais para novatos, podem ser omitidas para usuários especialistas, que não precisam mais delas, tornando a apresentação menos verbosa e mais direta \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Explicações como Pré-requisito:} Este método foca na estrutura de dependência do conhecimento. Antes de apresentar a explicação de um conceito principal, o sistema insere dinamicamente explicações de todos os conceitos de pré-requisito que o usuário (segundo seu modelo) ainda não domina \cite{brusilovsky1996methods}. Isso garante que o usuário tenha a base necessária para compreender o novo assunto, seguindo uma ordem pedagógica lógica.
+    
+    \item \textbf{Explicações Comparativas:} Este método tira proveito do conhecimento existente do usuário sobre conceitos similares. Se o modelo do usuário indica que ele conhece um conceito "A" e está aprendendo um conceito "B" similar, o sistema pode gerar uma explicação comparativa. Esta explicação destaca ativamente as semelhanças e diferenças entre A e B, o que é particularmente eficaz em domínios como o aprendizado de linguagens de programação \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Variantes de Explicação:} Este método assume que, para diferentes usuários, a informação necessária pode ser essencialmente diferente, e não apenas um subconjunto de uma informação maior. Em vez de apenas mostrar ou ocultar partes, o sistema armazena múltiplas versões (variantes) de uma mesma explicação. Com base no modelo do usuário (seu conhecimento, background, etc.), o sistema seleciona e apresenta a variante mais adequada \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Ordenação de Fragmentos:} Este método foca na ordem da apresentação dentro de uma mesma página. A ordem "na qual os itens são exibidos (em uma página) também pode ser diferente para diferentes usuários" \cite[p. 2]{de1999aham}. O sistema analisa os fragmentos de informação disponíveis (parágrafos, imagens, exemplos) e os reordena, apresentando primeiro aqueles considerados mais relevantes para os objetivos ou nível de conhecimento do usuário \cite{brusilovsky1996methods}.
+\end{alineas}
+
+
+\subsection{Métodos de Adaptação de Navegação}
+\label{sec:metodos_navegacao}
+
+A adaptação de navegação, ou suporte à navegação adaptativa, visa orientar o usuário através do hiperespaço. Isso é feito modificando a forma como os links são apresentados, com o objetivo de guiar o usuário para informações relevantes e mantê-lo afastado de informações não relevantes \cite[p. 3]{de1999aham}. Um sistema pode, por exemplo, fornecer "um conjunto sugerido de links mais relevantes para prosseguir" \cite[p. 1]{brusilovsky2001adaptive}.
+
+Os métodos de suporte à navegação, conforme resumidos em \cite{palazzo2000modelos}, incluem:
+\begin{alineas}
+    \item \textbf{Condução Global:} Este método foca em guiar o usuário por um caminho ótimo através de múltiplas páginas em direção a um objetivo final (como concluir um módulo de aprendizado ou encontrar uma informação específica). O sistema tenta "ajudar o usuário a encontrar o caminho mais curto para a informação que ele deseja, com possíveis desvios minimizados" \cite{palazzo2000modelos}. É um método muito utilizado em sistemas de recuperação de informação e tutores educacionais \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Condução Local:} Possui um "alcance muito menor" \cite{palazzo2000modelos} que a condução global. Em vez de planejar um caminho longo, a condução local "ocupa-se de um único passo" \cite{palazzo2000modelos}. Ela tenta sugerir, na página atual, quais links são mais relevantes para o próximo clique, considerando as preferências, conhecimento e experiência do usuário \cite{palazzo2000modelos, brusilovsky1996methods}.
+    
+    \item \textbf{Suporte à Orientação Local:} Este método ajuda o usuário a entender seu posicionamento imediato na rede \cite{palazzo2000modelos}. Frequentemente, isso é feito limitando as escolhas para evitar sobrecarga cognitiva. A decisão de limitar pode ser baseada em:
+    \begin{itemize}
+        \item \textbf{Baseado em Conhecimento:} Ocultando links para conteúdos que o sistema considera que o usuário "ainda não está apto a aprendê-los" \cite{palazzo2000modelos}, como tópicos que exigem pré-requisitos ainda não vistos \cite{brusilovsky1996methods}.
+        \item \textbf{Baseado em Objetivos:} Ocultando links que "não estão relacionados com os atuais objetivos educacionais" \cite{palazzo2000modelos} ou de navegação imediata do usuário.
+    \end{itemize}
+    
+    \item \textbf{Suporte à Orientação Global:} Diferente da orientação local, este método foca em auxiliar o usuário a "entender a estrutura de todo o hiperespaço que constitui o domínio de navegação do sistema" \cite[p. 6]{palazzo2000modelos}. Isso geralmente é feito através da adaptação de mapas globais do site ou sistema, onde o usuário pode ver seu progresso ou posição \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Gerenciamento de Visões Personalizadas:} Este é um método focado em organizar o espaço de informação para o usuário, permitindo o "gerenciamento de visões personalizadas (na estrutura de links)" \cite[p. 3]{de1999aham}. Isso pode se materializar na criação de listas de links personalizadas ou favoritos adaptativos, que evoluem com os interesses do usuário \cite{brusilovsky1996methods}.
+
+\end{alineas}
+
+\subsection{Técnicas de Adaptabilidade}
+\label{sec:tecnicas}
+
+\begin{figure}[!ht]
+    \caption{Tecnologias em hipermídias adaptativas}
+    \centering 
+    \label{fig:tecnicas}  % <-- Este é o rótulo da sua figura
+    \UCSfigura {}{ 
+        \includegraphics[width = 0.75\textwidth]{figuras/tecnicas.png}
+        }{
+        \fonte{Adaptado de \cite{brusilovsky1996methods}.}
+    }
+\end{figure}
+
+Enquanto os métodos representam a ideia conceitual da adaptação, as técnicas são as implementações de nível mais baixo que executam essa ideia 
+\cite{brusilovsky1996methods}. 
+Um mesmo método pode ser implementado por diferentes técnicas, 
+e uma mesma técnica pode ser usada para implementar diferentes métodos \cite{brusilovsky1996methods}.
+
+As técnicas de adaptabilidade, referidas como "tecnologias" (Figura 5) em \cite{brusilovsky1996methods}, dividem-se em duas categorias principais (conforme ilustrado na \autoref{fig:espacos-adaptacao}): adaptação do conteúdo da página e adaptação dos links \cite{brusilovsky1996methods}.
+
+
+
+
+\subsubsection{Técnicas de Adaptação de Conteúdo}
+\label{sec:tecnicas_conteudo}
+
+As técnicas de adaptação de conteúdo, ou apresentação adaptativa, são as implementações práticas que permitem aos métodos (discutidos na \autoref{sec:metodos_conteudo}) funcionarem \cite{brusilovsky1996methods}. Elas variam de baixo nível, exigindo mais configuração, até alto nível, oferecendo estruturas mais robustas.
+
+As principais técnicas identificadas na literatura \cite{brusilovsky1996methods} são:
+
+\begin{alineas}
+    \item \textbf{Texto Condicional:} Esta é uma técnica de baixo nível, mas muito flexível. A informação sobre um conceito é dividida em múltiplos "pedaços" (chunks) de texto. Cada pedaço é associado a uma condição lógica baseada no modelo do usuário (como seu nível de conhecimento). Ao montar a página, o sistema avalia essas condições e exibe apenas os pedaços de texto cujas condições são verdadeiras, permitindo, por exemplo, ocultar detalhes de um usuário iniciante ou inserir explicações comparativas se um conceito relacionado já for conhecido \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Stretchtext:} Uma técnica de nível mais alto que consiste em porções de texto que podem ser expandidas ou recolhidas pelo usuário. A adaptatividade define o estado inicial desses blocos: o sistema apresenta o texto considerado relevante para o usuário já expandido (visível), enquanto o texto considerado não relevante é apresentado de forma contraída (recolhido), muitas vezes exibindo apenas uma palavra ou frase-chave que o usuário pode clicar para expandir \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Variações de Páginas:} Considerada a técnica de apresentação adaptativa mais simples, consiste em armazenar versões alternativas completas da mesma página. Cada versão é preparada para um estereótipo específico de usuário (por exemplo, "iniciante" ou "especialista"). Quando o usuário acessa o nó, o sistema simplesmente seleciona e exibe a variante da página que melhor corresponde ao seu modelo \cite{brusilovsky1996methods}.
+
+    \item \textbf{Variações de Fragmento:} Esta é uma implementação mais refinada e granular do que a variação de páginas. Em vez de duplicar a página inteira, o sistema armazena variações apenas para porções (fragmentos) específicos de informação. A página final é montada dinamicamente, combinando os fragmentos que melhor correspondem ao conhecimento do usuário sobre cada conceito individualmente \cite{brusilovsky1996methods}.
+
+    \item \textbf{Baseado em Frames:} Esta é considerada a técnica mais poderosa de adaptação de conteúdo, sendo capaz de, em teoria, implementar todas as outras. Nela, a informação sobre um conceito é estruturada em um "frame", que possui diversos "slots" (atributos). Esses slots podem conter diferentes explicações, exemplos, links, etc. Regras de apresentação especiais são usadas para decidir quais slots de um frame devem ser apresentados a um usuário específico e em qual ordem, permitindo uma adaptação muito detalhada \cite{brusilovsky1996methods}.
+
+\end{alineas}
+
+\subsubsection{Técnicas de Adaptação de Navegação}
+\label{sec:tecnicas_navegacao}
+
+As técnicas de adaptação de navegação, ou suporte à navegação adaptativa, são as tecnologias usadas para implementar os métodos de orientação (discutidos na \autoref{sec:metodos_navegacao}). Elas auxiliam os usuários a se orientarem no hiperespaço, adaptando a forma como os links são apresentados com base no modelo do usuário \cite{brusilovsky1996methods}.
+
+As principais técnicas (ou tecnologias) são \cite{brusilovsky1996methods}:
+
+\begin{alineas}
+    \item \textbf{Orientação Direta:} A tecnologia mais simples de suporte à navegação. O sistema decide qual é o "melhor" nó para o usuário visitar a seguir, com base em seu modelo (como seu objetivo ou conhecimento). Isso pode ser implementado destacando visualmente o link sugerido ou, mais comumente, fornecendo um link dinâmico "Próximo". A principal desvantagem é a limitação da liberdade do usuário, oferecendo pouca ajuda se ele não quiser seguir a sugestão \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Ordenação Adaptativa:} Esta técnica reordena dinamicamente os links em uma página (como um menu ou índice) de acordo com o modelo do usuário. Os links considerados mais relevantes para o usuário são movidos para o topo da lista, facilitando sua localização. Esta técnica, no entanto, tem a desvantagem de alterar a estabilidade espacial da interface e se aplica principalmente a links não-contextuais \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Ocultação:} Uma das técnicas mais utilizadas, consiste em restringir o espaço de navegação ocultando links para páginas consideradas "não relevantes". A relevância pode ser determinada pelos objetivos do usuário ou pelo seu nível de conhecimento (por exemplo, ocultando links para tópicos avançados que o usuário ainda não está pronto para aprender). O objetivo principal é proteger o usuário da complexidade do hiperespaço e reduzir a sobrecarga cognitiva \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Anotação Adaptativa:} Em vez de ocultar links, esta técnica os "aumenta" com informações adicionais. O sistema insere comentários, ícones ou altera a cor dos links para informar o usuário sobre o estado atual do nó de destino. Por exemplo, um link pode ser anotado como "recomendado", "não pronto para aprender" ou, na forma mais comum, "já visitado". Esta técnica é considerada poderosa por manter a estabilidade da navegação, ao mesmo tempo que oferece orientação \cite{brusilovsky1996methods}.
+    
+    \item \textbf{Mapa Adaptativo:} Refere-se a técnicas que adaptam a apresentação de mapas do hiperespaço (sejam globais ou locais). Na maioria das implementações, a estrutura do mapa em si não é alterada, mas as técnicas de ocultação e anotação são aplicadas aos nós e links visíveis no mapa (por exemplo, colorindo nós já visitados ou ocultando áreas irrelevantes). Pesquisas mais avançadas exploram a adaptação da própria estrutura do mapa \cite{brusilovsky1996methods}.
+
+\end{alineas}
+
+\section{Modelos de Sistemas Hipermídia Adaptativos}
+\label{sec:modelos_arquitetura}
+
+Para o desenvolvimento de um sistema de software complexo, 
+como uma hipermídia adaptativa, 
+é fundamental o uso de um modelo de referência. 
+Conforme \cite{hall2012rethinking}, a meta desses modelos
+é capturar as abstrações importantes encontradas em diversos sistemas para criar uma base que permita a "comparação de sistemas" 
+e o "desenvolvimento de padrões de intercâmbio e interoperabilidade" \cite{hall2012rethinking}.
+
+No contexto da Hipermídia Adaptativa (HA), um sistema é definido como um conjunto de nós e links que "adapta (personaliza) 
+dinamicamente vários aspectos visíveis do sistema às necessidades, preferências ou conhecimento de um usuário individual" \cite{koch2002munich}.
+Assim, esta seção tem como objetivo explorar algumas dessas opções existentes.
+
+\subsection{Dexter}
+\label{sec:modelo_dexter}
+
+O Modelo Dexter, proposto por Halasz e Schwartz, é considerado o principal modelo de referência formal para sistemas de hipertexto \cite{halasz1994dexter, hall2012rethinking}. 
+Seu objetivo foi "capturar as abstrações importantes" encontradas na maioria dos sistemas de hipermídia existentes e futuros (como NoteCards, Intermedia e KMS) 
+\cite[p. 30]{halasz1994dexter}. 
+Ao fazer isso, o modelo fornece uma "base de princípios" para comparar diferentes sistemas e desenvolver padrões de intercâmbio 
+e interoperabilidade entre eles \cite[p. 30]{halasz1994dexter}, \cite[p. 22]{hall2012rethinking}.
+
+Para evitar a confusão terminológica que existia na época (onde o termo "nó" tinha significados muito diferentes em cada sistema), 
+o Dexter introduziu o termo neutro componente para se referir às unidades básicas de informação \cite[p. 30, 32]{halasz1994dexter}.
+
+A arquitetura Dexter divide formalmente um sistema de hipermídia em três camadas distintas \cite[p. 30, 32]{halasz1994dexter}, \cite[p. 22-23]{hall2012rethinking}, conforme ilustrado na \autoref{fig:dexter_layers}:
+
+\begin{figure}[!ht]
+    \caption{A arquitetura do Modelo Dexter.}
+    \centering
+    \label{fig:dexter_layers}
+    \UCSfigura {}{
+        \includegraphics[width=0.8\textwidth]{figuras/dexter.png}
+    }{
+        \fonte{Adaptado de \cite{hall2012rethinking}.}
+    }
+\end{figure}
+
+\begin{itemize}
+    \item \textbf{Camada de Armazenamento:} Esta é a essência do hipertexto \cite[p. 30]{halasz1994dexter}.
+     É, efetivamente, um "banco de dados" que descreve a rede de nós (componentes) e links \cite[p. 32, 23]{halasz1994dexter, hall2012rethinking}. 
+     O foco principal do modelo Dexter está nesta camada \cite[p. 30]{halasz1994dexter}. 
+     Nela, os componentes são tratados como "contêineres genéricos" 
+     de dados; a camada de armazenamento não sabe  se o conteúdo de um componente é texto, gráfico ou animação \cite[p. 32]{halasz1994dexter}.
+    
+    \item \textbf{Camada Interna do Componente:} 
+    Esta camada cobre o "conteúdo e a estrutura dentro dos componentes" \cite[p. 30, 32]{halasz1994dexter}, \cite[p. 22]{hall2012rethinking}.
+     O modelo Dexter propositalmente não elabora esta camada \cite[p. 32]{halasz1994dexter}, 
+     pois seria irrealista tentar criar um modelo genérico que cobrisse todos os possíveis tipos de mídia 
+     (texto, imagens, simulações etc.) \cite[p. 32]{halasz1994dexter}.
+      Assume-se que outros modelos específicos (como os de documentos de texto ou gráficos) serão usados para lidar com este nível \cite[p. 32]{halasz1994dexter}.
+    
+    \item \textbf{Camada de Execução:} Esta camada descreve os mecanismos 
+    que "suportam a interação do usuário com o hipertexto" \cite[p. 30]{halasz1994dexter}, \cite[p. 22]{hall2012rethinking}. 
+    Ela captura os "aspectos dinâmicos e interacionais" \cite[p. 32]{halasz1994dexter}, 
+    ou seja, as ferramentas para acessar, 
+    visualizar e manipular a rede de componentes \cite[p. 32]{halasz1994dexter}. 
+    Assim como a camada interna, o modelo Dexter fornece apenas uma definição básica de seus mecanismos \cite[p. 32]{halasz1994dexter}.
+\end{itemize}
+
+O aspecto mais crucial do Modelo Dexter são as duas interfaces que conectam a Camada de Armazenamento (onde a rede de links é definida) 
+às outras duas camadas \cite[p. 30, 32]{halasz1994dexter}:
+
+\begin{enumerate}
+    \item \textbf{Ancoragem:} Esta é a interface entre a Camada de Armazenamento e a Camada Interna do Componente \cite[p. 30, 32]{halasz1994dexter}, \cite[p. 23]{hall2012rethinking}. A ancoragem é o mecanismo que permite ao sistema (na camada de armazenamento) "endereçar (referir-se) a locais ou itens dentro do conteúdo" \cite[p. 32]{halasz1994dexter}. Isso permite, por exemplo, que um link aponte não apenas para um documento inteiro, mas para um "trecho de caracteres" (span-to-span) específico dentro dele, mantendo a separação entre o link (armazenamento) e o conteúdo (interno) \cite[p. 32]{halasz1994dexter}.
+    
+    \item \textbf{Especificações de Apresentação:} 
+	Esta é a interface entre a Camada de Armazenamento e a Camada de Execução \cite[p. 30, 32]{halasz1994dexter}, \cite[p. 23]{hall2012rethinking}.
+	 É um mecanismo que permite que informações sobre como um componente deve ser apresentado ao usuário sejam codificadas na própria rede de hipertexto \cite[p. 32]{halasz1994dexter}. 
+	 Por exemplo, um link pode conter uma especificação de apresentação que instrui a camada de execução a "executar a animação" de destino, 
+	 enquanto outro link para o mesmo componente pode instruir a "visualizar no editor" \cite[p. 32]{halasz1994dexter}.
+\end{enumerate}
+
+
+\subsection{AHAM}
+\label{sec:modelo_aham}
+
+Enquanto o Modelo Dexter fornece uma arquitetura formal para a hipermídia em geral, ele não aborda nativamente a personalização ou adaptação.
+ Para preencher essa lacuna, De Bra, Houben e Wu propuseram o AHAM, 
+ um modelo de referência projetado especificamente para Sistemas de Hipermídia Adaptativos (AHS) \cite{de1999aham, wu2000adaptation}.
+
+O AHAM é explicitamente "baseado no modelo Dexter" \cite[p. 1]{de1999aham} e o estende para incluir formalmente os mecanismos de adaptação \cite[p. 2]{wu2000adaptation}. 
+A principal inovação do AHAM é sua definição da Camada de Armazenamento (Storage Layer) do Dexter. 
+O AHAM "aumenta o Dexter com recursos para fazer adaptação" \cite[p. 1]{de1999aham},
+ dividindo a Camada de Armazenamento em três sub-modelos explícitos, conforme ilustrado na \autoref{fig:aham_model}: 
+ o Modelo de Domínio, o Modelo de Usuário e o Modelo de Adaptação (ou Ensino) \cite[p. 3]{de1999aham}.
+
+Esta "divisão em um modelo de domínio (DM), modelo de usuário (UM) e modelo de adaptação (AM) fornece uma clara separação de interesses" \cite[p. 2]{wu2000adaptation}, que é crucial para o desenvolvimento e a autoria de um sistema adaptativo.
+
+\begin{figure}[!ht]
+    \caption{A arquitetura do Modelo AHAM.}
+    \centering
+    \label{fig:aham_model}
+    \UCSfigura {}{
+        \includegraphics[width=0.7\textwidth]{figuras/aham.png} 
+    }{
+        \fonte{Adaptado de \cite{de1999aham}}
+    }
+\end{figure}
+
+Uma aplicação de hipermídia adaptativa completa, segundo este modelo, é uma 4-tupla composta por: $<DM, UM, AM, AE>$ \cite[p. 6, 8]{wu2000adaptation, de1999aham}.
+
+\begin{alineas}
+    \item \textbf{Modelo de Domínio:} Representa a visão do autor sobre o domínio da aplicação \cite[p. 2, 3]{wu2000adaptation, de1999aham}. Ele descreve como o conteúdo da informação é estruturado \cite[p. 2]{de1999aham}, geralmente em termos de "conceitos e relações conceituais" (como links ou pré-requisitos) \cite[p. 3, 4]{wu2000adaptation, de1999aham}. Os conceitos podem ser atômicos (fragmentos de informação) ou compostos (páginas que agrupam fragmentos) \cite[p. 3, 4]{wu2000adaptation, de1999aham}.
+    
+    \item \textbf{Modelo de Usuário:} Este componente compartilha o papel central com o DM \cite[p. 2, 3]{wu2000adaptation, de1999aham}. É um "registro permanente e continuamente atualizado" \cite[p. 2]{de1999aham} que representa "aspectos relevantes do usuário, como preferências, conhecimento e interesses" \cite[p. 2]{wu2000adaptation}. Essencialmente, o UM representa "como o usuário se relaciona com o modelo de domínio" \cite[p. 3]{de1999aham}, monitorando, por exemplo, "quanto o usuário sabe sobre cada um dos conceitos" \cite[p. 3]{de1999aham}.
+    
+    \item \textbf{Modelo de Adaptação:} Também chamado de Modelo de Ensino (Teaching Model), este modelo especifica como a adaptação deve ocorrer \cite[p. 3]{de1999aham}. Ele "consiste em regras de adaptação" \cite[p. 2]{wu2000adaptation} (ou "regras pedagógicas" \cite[p. 1]{de1999aham}) que definem como o sistema deve "combinar o modelo de domínio e o modelo de usuário para realizar a adaptação real" \cite[p. 2]{de1999aham}.
+    
+    \item \textbf{Motor de Adaptação:} Este é o "ambiente de software" (o componente de sistema) que "executa as regras" \cite[p. 2, 5]{wu2000adaptation} definidas no Modelo de Adaptação. O AE é o mecanismo que "realiza a adaptação real" \cite[p. 2]{de1999aham}, como atualizar o modelo do usuário ou gerar as especificações de apresentação (por exemplo, decidir mostrar ou ocultar um fragmento) \cite[p. 2, 5-6]{wu2000adaptation, de1999aham}.
+\end{alineas}
+
+\subsection{Munique}
+\label{sec:modelo_munich}
+
+O Modelo de Munique é outra abordagem para formalizar a arquitetura de sistemas de hipermídia adaptativos, 
+apresentada por Koch e Wirsing \cite{koch2002munich}. Assim como o AHAM, ele é definido como uma "extensão do Modelo Dexter" \cite[p. 1]{koch2002munich} 
+e preserva a sua estrutura de três camadas (Execução, Armazenamento e Interna do Componente),
+ mas "estende a funcionalidade de cada camada para incluir os aspectos de modelagem do usuário e adaptação" \cite[p. 2]{koch2002munich}.
+
+A principal novidade do Modelo de Munique é a sua abordagem e foco. 
+Enquanto o AHAM adota uma perspectiva mais próxima de banco de dados,
+ o Modelo de Munique adota um "ponto de vista de engenharia de software orientado a objetos" \cite[p. 2]{koch2002munich}:
+\begin{enumerate}
+    \item Uma "representação visual intuitiva" \cite[p. 1]{koch2002munich} através da UML, 
+    que permite visualizar rapidamente os conceitos, sua organização e seus relacionamentos \cite[p. 2]{koch2002munich}.
+    \item Uma "especificação formal inequívoca" \cite[p. 1]{koch2002munich}
+     usando a OCL, que suplementa os diagramas gráficos com semântica formal e 
+    restrições \cite[p. 2]{koch2002munich}.
+\end{enumerate}
+
+A arquitetura do Modelo de Munique é "similar à arquitetura do modelo de referência AHAM" \cite[p. 2]{koch2002munich}.
+ A Camada de Armazenamento é dividida em três sub-modelos \cite[p. 3]{koch2002munich}, conforme ilustrado na \autoref{fig:munich_model}:
+
+\begin{figure}[!ht]
+    \caption{A arquitetura do Modelo Munique.}
+    \centering
+    \label{fig:munich_model}
+    \UCSfigura {}{
+        \includegraphics[width=0.5\textwidth]{figuras/munich.png} 
+    }{
+        \fonte{\cite{koch2002munich}}
+    }
+\end{figure}
+
+Este modelo de referência formal serve como a base para a abordagem de engenharia de software conhecida como 
+UWE \cite[p. 2]{koch2001software}. A UWE é a metodologia de design baseado em modelo \cite[p. 2]{koch1999using} 
+proposta pelos mesmos autores para o desenvolvimento de sistemas de hipermídia, incluindo os adaptativos \cite[p. 1]{koch2001software}.
+
+Uma característica central da UWE, e uma prática recomendada no desenvolvimento de hipermídia,
+ é a "separação da análise de domínio da especificação da estrutura de navegação, 
+ bem como do design da interface do usuário" \cite[p. 2]{koch1999comparative}. 
+ Esta separação de interesses (conteúdo, navegação e apresentação \cite[p. 2]{koch1999using}) 
+ é uma "característica comum" das metodologias de hipermídia robustas \cite[p. 2]{koch1999comparative} e é essencial 
+ para gerir a complexidade dos sistemas de hipermídia adaptativa, 
+ para os quais as abordagens genéricas de engenharia de software não são suficientes \cite[p. 1]{koch2001software}.
+
+O processo de design da UWE é, portanto, dividido em três etapas principais que se constroem sobre os sub-modelos do Modelo de Munique \cite[p. 5]{koch1999using}:
+\begin{enumerate}
+    \item \textbf{Design Conceitual (e Adaptativo):} Produz um modelo de classes do domínio, dos usuários e da adaptação.
+    \item \textbf{Design de Navegação:} Define a estrutura de navegação da hipermídia como uma visão sobre o modelo conceitual.
+    \item \textbf{Design de Apresentação:} Modela a interface de usuário estática e dinâmica.
+\end{enumerate}
+
+Toda esta metodologia é "inteiramente baseada UML" \cite[p. 2]{koch1999using}, 
+utilizando os mecanismos de extensão da UML para modelar não apenas o conteúdo, mas também a navegação e a apresentação \cite[p. 10]{koch1999using}.
+
+\subsection{AHAM-MI}
+\label{sec:modelo_aham_mi}
+
+Proposto por Bugay (2006), é um modelo de referência focado especificamente em sistemas educacionais \cite{bugay2006modelo, takikawa2010arquitetura}.
+
+Este modelo é descrito como um "modelo híbrido 'AHAM-Munich'" \cite{bugay2006modelo}, pois utiliza conceitos de ambos os predecessores. 
+Ele adota a estrutura de três camadas (Execução, Armazenamento e Interna de Componentes) e a decomposição da Camada de Armazenamento nos três sub-modelos:
+ Modelo de Domínio, Modelo de Usuário e Modelo de Adaptação \cite{bugay2006modelo, takikawa2010arquitetura}.
+
+A principal inovação do AHAM-MI é a inclusão explícita da teoria das Inteligências Múltiplas de Howard Gardner no núcleo da adaptação 
+\cite{bugay2006modelo, takikawa2010arquitetura}. Isso modifica os modelos de duas maneiras principais:
+
+\begin{enumerate}
+    \item \textbf{No Modelo do Usuário:} Além de armazenar o conhecimento do aluno sobre o domínio, o UM no AHAM-MI é estendido para armazenar "o nível de desenvolvimento de cada uma de suas inteligências" (ex: Lingüística, Lógico-matemática, Espacial, etc.) \cite{bugay2006modelo}.
+    
+    \item \textbf{No Modelo de Adaptação:} O modelo de adaptação (ou "ensino") utiliza esta informação. Ele "seleciona o conteúdo a ser apresentado levando em conta o conhecimento do usuário... e utilizando também o desenvolvimento das suas inteligências... para influir na adaptação" \cite{bugay2006modelo}. O sistema usa a inteligência mais evidenciada do aluno (ex: "visual ou auditiva" \cite{takikawa2010arquitetura}) 
+    para selecionar um "cenário" de apresentação de conteúdo que seja mais adequado ao seu perfil \cite{bugay2006modelo}.
+\end{enumerate}
+
+
+\subsection{SHASIM}
+\label{sec:modelo_shasim}
+
+O modelo SHASIM, proposto por Puga (2008), é um Sistema Hipermídia Adaptativo projetado especificamente para o contexto da "Educação Baseada em Web" \cite{puga2008sistemas}.
+
+A principal característica deste modelo é o seu critério de adaptação: 
+ele seleciona "conteúdos apropriados ao estilo cognitivo do aluno" \cite{puga2008sistemas}.
+Para identificar este estilo, o modelo investiga as "Inteligências Múltiplas" do usuário. 
+A partir da combinação das inteligências mais desenvolvidas, o sistema classifica o aluno em uma de 10 "personas-cognitivas" pré-definidas \cite{puga2008sistemas}.
+
+O SHASIM utiliza como base de referência o Modelo Munich, mas o "adequou à proposta educacional e ao estudo dos signos" \cite{puga2008sistemas}.
+A arquitetura do SHASIM é estruturada da seguinte maneira:
+
+\begin{itemize}
+    \item \textbf{Camada da Sessão:} Equivalente à camada de execução (Run-Time Layer), responsável pela interação com o usuário \cite{puga2008sistemas}.
+    \item \textbf{Camada de Armazenamento:} O núcleo do sistema, dividido nos seguintes subsistemas:
+    \begin{itemize}
+        \item \textbf{Subsistema Modelo do Usuário:} Armazena os dados do aluno, incluindo seu progresso, preferências e os dados da sondagem inicial que definem suas Inteligências Múltiplas \cite{puga2008sistemas}.
+        \item \textbf{Subsistema Modelo do Domínio:} Estrutura o conteúdo educacional (ex: cursos, planos de estudo) \cite{puga2008sistemas}.
+        \item \textbf{Subsistema Modelo de Adaptação:} Contém as regras que utilizam o Modelo do Usuário para adaptar o Domínio \cite{puga2008sistemas}.
+        \item \textbf{Subsistema Modelo dos Signos:} Uma das principais adições do SHASIM. Este módulo é responsável pela "manutenção, seleção e composição dos signos" (instrucionais e de interação) que serão apresentados ao aluno, com base na sua persona-cognitiva \cite{puga2008sistemas}.
+    \end{itemize}
+    \item \textbf{Camada dos Componentes:} Corresponde à camada interna do componente (Within-Component Layer) do Dexter, contendo os objetos de aprendizagem em si \cite{puga2008sistemas}.
+\end{itemize}

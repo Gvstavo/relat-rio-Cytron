@@ -1,0 +1,251 @@
+% ---
+% Inicia os anexos
+% ---
+\begin{anexosenv}
+
+\chapter{Exemplos de figuras com \texttt{subfigure}}
+\label{anex:exemploFiguras} 
+
+Os exemplos deste anexo utilizam \texttt{subfigure} para permitir a colocação de mais de uma imagem por figura e a sua referência. 
+
+\begin{figure}[!ht]
+	\centering
+	\caption{Estruturas de trabalhos pela ABNT e o adotado pela Área da Informática da UCS (diferente distribuição).}
+	\label{fig:estrutura2} 
+	\begin{subfigure}{\textwidth}
+		\centering
+		\includegraphics[width = .6\textwidth]{figuras/estruturaABNT.png}
+		\caption{Estrutura de Documentos conforme a ABNT}
+		\label{fig:estuturaABNT2}
+	\end{subfigure}
+	\begin{subfigure}{\textwidth}
+		\centering
+		\includegraphics[width = .6\textwidth]{figuras/estruturaTCC.png}
+		\caption{Estrutura do TCC }
+		\label{fig:estuturaTCC2}
+	\end{subfigure}
+	\fonte{O Autor (2021).}
+\end{figure}
+
+\begin{figure}[!ht]
+	\centering
+	\caption{Estruturas de trabalhos pela ABNT e o adotado pela Área da Informática da UCS.}
+	\label{fig:estrutura3} 
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width = \textwidth]{figuras/estruturaABNT.png}
+		\caption{Estrutura de Documentos conforme a ABNT}
+		\label{fig:estuturaABNT3}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width = \textwidth]{figuras/estruturaTCC.png}
+		\caption{Estrutura do TCC }
+		\label{fig:estuturaTCC3}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width = \textwidth]{figuras/estruturaABNT.png}
+		\caption{Estrutura de Documentos conforme a ABNT}
+		\label{fig:estuturaABNT4}
+	\end{subfigure}
+	\begin{subfigure}{0.45\textwidth}
+		\centering
+		\includegraphics[width = \textwidth]{figuras/estruturaTCC.png}
+		\caption{Estrutura do TCC}
+		\label{fig:estuturaTCC4}
+	\end{subfigure}
+\fonte{O Autor (2021).}
+	
+\end{figure}
+
+
+		
+% ----------------------------------------------------------
+\chapter{Exemplos de Tabelas}
+\label{cap:exemploTabelas} 
+% ----------------------------------------------------------
+
+Este anexo apresenta exemplo de tabelas.
+
+\begin{table}[ht]
+	\centering
+	\caption{Medidas de desempenho em estudos recentes}
+	\label{tab:exemploC}
+	\begin{minipage}{.925\textwidth}
+		\UCSQuadro{}{%
+			\begin{tabular}{@{}lllccc@{}}
+			\toprule
+            Referência & \begin{tabular}[c]{@{}l@{}}Extração de\\ Características\end{tabular} & Classificação & \begin{math}Acc\end{math} & \begin{math}Spec\end{math} & \begin{math}Sens\end{math} \\ \midrule
+            \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}Kumar, Dewal e\\Anand (2012)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}DWT\end{tabular}} & MLP & 86,04\% & 96,02\% & 84,44\% \\ &  & SVM & 93,82\% & 88\% & 96,25\% \\ \midrule
+            \multirow{5}{*}{\begin{tabular}[c]{@{}l@{}}Supriya, Siuly e\\Zhang (2016)\end{tabular}} & \multirow{5}{*}{\begin{tabular}[c]{@{}l@{}}Grafo de\\ Visibilidade\\ Ponderada\end{tabular}} & \begin{tabular}[c]{@{}l@{}}KNN com $k=3$\end{tabular} & 95,25\% & 96\% & 96,52\% \\ 
+             &  & \begin{tabular}[c]{@{}l@{}}KNN com $k=10$\end{tabular} & 96,19\% & 95,98\% & 96,40\% \\
+             &  & \begin{tabular}[c]{@{}l@{}}SVM com\\ \textit{kernel} linear\end{tabular} & 96,56\% & 95,65\% & 97,56\% \\
+             &  & \begin{tabular}[c]{@{}l@{}}SVM com\\ \textit{kernel} polinomial\end{tabular} & 97,20\% & 97,49\% & 97,02\% \\
+             &  & \begin{tabular}[c]{@{}l@{}}SVM com\\ \textit{kernel} RBF\end{tabular} & 97\% & 96,90\% & 97,23\% \\ \midrule
+            \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}Sharmila e\\Geenthanjali (2016)\end{tabular}} & \multirow{2}{*}{\begin{tabular}[c]{@{}l@{}}DWT\end{tabular}} & \textit{Naive Bayes} & 96,73\% & 96,76\% & 96,06\% \\
+            &  & KNN & 96,42\% & 96,64\% & 95,48\% \\ \midrule
+            Jiang(2017) & \begin{tabular}[c]{@{}l@{}}Aprendizagem\\ Transdutiva\end{tabular} & \begin{tabular}[c]{@{}l@{}}\textit{Fuzzy} TSK\end{tabular} & 97,23\% & - & - \\ \bottomrule
+			\end{tabular}	}{%
+			\fonte{O Autor (2021).}
+		}
+	\end{minipage}
+\end{table}
+
+\begin{table}[htb]
+    \centering
+    \caption{Quantidade de amostras geradas (com $L=480$ e $d=0$) por partição (k) no processo de validação cruzada \textit{10-fold} para a base de dados da \textit{PhysioNet}.}
+		\label{tab:exemploD}
+		\begin{minipage}{.60\textwidth}	
+	\UCSQuadro{}{%
+    \begin{tabular}{*5c}
+    	\toprule
+    	 & \multicolumn{2}{c}{Punho Esquerdo} & \multicolumn{2}{c}{Punho Direito}\\
+    	\hline
+    	 k & Treinamento & Teste & Treinamento & Teste\\
+    	\hline\hline
+    	1 & $2107$ & $253$ & $2078$ & $242$\\
+    	\hline
+    	2 & $2112$ & $248$ & $2073$ & $247$\\
+    	\hline
+    	3 & $2112$ & $248$ & $2073$ & $247$\\
+    	\hline
+    	4 & $2113$ & $247$ & $2072$ & $248$\\
+    	\hline
+    	5 & $2129$ & $231$ & $2101$ & $219$\\
+    	\hline
+    	6 & $2130$ & $230$ & $2100$ & $220$\\
+    	\hline
+    	7 & $2133$ & $227$ & $2097$ & $223$\\
+    	\hline
+    	8 & $2136$ & $224$ & $2094$ & $226$\\
+    	\hline
+    	9 & $2135$ & $225$ & $2095$ & $225$\\
+    	\hline
+    	10 & $2133$ & $227$ & $2097$ & $223$\\
+    	\hline
+    	Total & $21240$ & $2360$ & $20880$ & $2320$\\
+    	\bottomrule
+    \end{tabular}
+ 	}{%
+    \fonte{O Autor (2021).}
+    }
+    \end{minipage}
+\end{table}
+
+
+\begin{table}[htb]
+	\centering
+	\caption{Diagnósticos falhos em estudos recentes}
+	\label{tab:exemploA}
+	\begin{minipage}{.8\textwidth}
+	\IBGEtab{}{%
+ 		\begin{tabular}{@{}lccl@{}}
+			\toprule
+			{Autor(es)} & {\begin{tabular}[c]{@{}c@{}}População\\Diagnosticada\end{tabular}} & {\begin{tabular}[c]{@{}c@{}}Percentual de\\ Erro\end{tabular}} & {\begin{tabular}[c]{@{}c@{}}Tipos de Exames\\Envolvidos\end{tabular}} \\ \midrule
+			Autor 1 & 191   & 2,6\%  & \begin{tabular}[c]{@{}l@{}}Exame clínico;                   \\ Neuroimagem;\\ Técnicas eletrofisiológicas.\end{tabular} \\ \midrule
+			Autor 2 & 119   & 2,5\%  & \begin{tabular}[c]{@{}l@{}}Ecocardiograma;                  \\ Eletroencefalograma;\\ Teste de inclinação ortostática.\end{tabular} \\ \midrule
+			Autor 3 & 17    & 47,1\% & \begin{tabular}[c]{@{}l@{}}Teste de inclinação ortostática; \\ Eletroencefalograma de vídeo.\end{tabular} \\ \midrule
+			Autor 4 & 210   & 31,9\% & \begin{tabular}[c]{@{}l@{}}Eletroencefalograma;             \\ Exame clínico.\end{tabular} \\ \midrule
+			Autor 5 & 105   & 54,3\% & \begin{tabular}[c]{@{}l@{}}Eletroencefalograma;             \\ Exame clínico;\\ Ressonância magnética;\\ Vídeo caseiro.\end{tabular} \\ \bottomrule
+		\end{tabular}
+ 	    }{
+        \fonte{O Autor (2021).}
+        }
+	\end{minipage}
+\end{table}	
+
+A \autoref{tab:exemploE} mostra um exemplo de tabela que ultrapasse uma página. Conforme o longa conforme a norma:
+
+\begin{citacao}
+Quando uma tabela ocupar mais de uma página, não será delimitada na parte inferior repetindo-se o cabeçalho na página seguinte. Cada página 20 deve ter uma das seguintes indicações: continua (na primeira), conclusão (na última) e continuação (nas demais). Os dizeres (continua, continuação e conclusão) devem estar no início da tabela de cada página, entre parênteses, alinhados na margem direita, digitados em espaço simples com fonte 10.\cite{NBR14724:2011}.
+\end{citacao}
+% Exemplo de uma longa tabela
+
+\begin{longtable}{|r|r|r|r|} % Adicionei linhas verticais para combinar com o estilo
+    \caption{Um exemplo de tabela com múltiplas páginas.} \label{tab:exemploE} \\
+    \hline
+    \multicolumn{4}{|r|}{{(continua)}} \\ 
+    \hline
+     Coluna 1 & Coluna 2 & Coluna 3& Coluna 4 \\   
+    \hline
+\endfirsthead
+    
+    \hline
+    \caption*{ \tablename~  \thetable{} -- Um exemplo de tabela com múltiplas páginas.}  \\
+    \multicolumn{4}{|r|}{{(continuação)}} \\ 
+    \hline
+     Coluna 1 & Coluna 2 & Coluna 3& Coluna 4 \\   
+    \hline
+\endhead
+
+    \hline
+    \multicolumn{4}{|r|}{{(conclusão)}} \\ 
+\endlastfoot
+
+    % CORPO DA TABELA COM \hline
+    1 & 2 & 3 & 4 \\ \hline 
+    1 & 2 & 3 & 4 \\ \hline 
+    1 & 2 & 3 & 4 \\ \hline 
+    1 & 2 & 3 & 4 \\ \hline 
+    % ... e assim por diante
+    1 & 2 & 3 & 4 \\ \hline 
+\end{longtable}
+\fonte{O Autor (2021).}
+
+
+
+
+% ----------------------------------------------------------
+\chapter{Exemplos de Quadros}
+\label{cap:exemploQuadros} 
+% ----------------------------------------------------------
+		
+Este anexo apresenta exemplo de quadros. 
+
+\begin{quadro}[htb]
+	\centering
+	\caption{Matriz de confusão}
+	\label{quadro:exemploA}
+	\begin{minipage}{.50\textwidth}
+		\begin{tabular*}{\textwidth}{l|l|c|c}
+			\multicolumn{2}{c}{}&\multicolumn{2}{c}{Real}\\
+			\cline{3-4}
+			\multicolumn{2}{c|}{}&Positivo&\multicolumn{1}{c|}{Negativo}\\
+			\cline{2-4}
+			\multirow{2}{*}{Estimado}& Positivo & VP& \multicolumn{1}{c|}{FP}\\
+			\cline{2-4}
+			&Negativo& FN & \multicolumn{1}{c|}{VN}\\
+			\cline{2-4}
+		\end{tabular*}
+		\fonte{O Autor (2021).}
+	\end{minipage}
+\end{quadro}
+
+\begin{quadro}[htb]
+    \centering
+    \caption{Tipos de aparelhos para monitoramento e diagnóstico de apneia obstrutiva do sono}
+    \label{quadro:exemploB}
+    \UCSQuadro {}{ 
+   \begin{tabular}{|c|c|c|p{3.cm}|c|c|}
+        \hline
+        Tipo & Portabilidade & \begin{tabular}[c]{@{}c@{}}Número\\de Canais\end{tabular} & Sinais & \begin{tabular}[c]{@{}c@{}}Identifica Estágios \\do Sono e Despertar \end{tabular} & \begin{tabular}[c]{@{}c@{}}Medição \\de AHI\end{tabular}\\ 
+        \hline
+        I   & Local     & 14-16 & EEG, EOG, EMG, ECG/HR, fluxo, esforço $SaO_{2}$ & Sim & Sim \\  \hline
+        II  & Portátil  &  7    & EEG, EOG, EMG, ECG/HR, fluxo, esforço $SaO_{2}$ & Sim & Sim \\  \hline
+        III & Portátil  & 4     & ECG/HR, fluxo, esforço $SaO_{2}$               & Não & Não \\  \hline
+        IV  & Portátil  & 1-3   & Todos os aparelhos que não se encaixam na classificação de tipo III & Não & Não \\  \hline
+    \end{tabular}
+     }{
+    HR = batimentos cardíacos; $SaO_{2}$ = saturação de oxigênio no sangue.
+   \fonte{Adaptado de Qaseem (2014).}
+    }
+\end{quadro}
+
+A \autoref{qua:exemploC} mostra um exemplo de quadro que ultrapassa uma página. 
+		
+\renewcommand\LTcaptype{quadro}
+
+\fonte{O Autor (2021).}
+\renewcommand\LTcaptype{table}
+\end{anexosenv}

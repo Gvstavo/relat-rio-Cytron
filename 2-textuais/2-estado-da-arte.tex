@@ -1,0 +1,32 @@
+\chapter{ESTADO DA ARTE}
+
+
+\section{O Paradigma Relacional Dominante}
+
+A base para os bancos de dados modernos foi estabelecida pelo modelo relacional de E. F. Codd, que organiza os dados em tabelas com esquemas bem definidos, consultadas via SQL \cite{Codd1970}. Para atingir a performance necessária, SGBDs tradicionais como o PostgreSQL foram majoritariamente implementados em C/C++, utilizando um modelo de concorrência baseado em threads de sistema operacional e memória compartilhada \cite{Stonebraker1985Postgres}. Embora performático, este paradigma apresenta desafios notáveis na gestão de concorrência e segurança de memória \cite{RedBookDB2015}.
+
+\section{Sistemas Distribuídos e o Teorema CAP}
+
+Com a necessidade de escalabilidade horizontal, surgiram os sistemas NoSQL. Estes sistemas, como Couchbase (Erlang), Cassandra (Java) e FoundationDB (C++), 
+adotam modelos de dados mais flexíveis (documentos, chave-valor, etc.) e operam em arquiteturas distribuídas 
+\cite{loreznocouchbase, cassandra_basic, 10.1145/3448016.3457559}.
+
+A arquitetura de banco de dados se submete ao Teorema CAP, forçando uma escolha entre Consistência (C) e Disponibilidade (A) em caso de partição de rede (P) \cite{Cap}. 
+Muitos sistemas NoSQL, especialmente os do ecossistema Erlang/Elixir, 
+são projetados como sistemas AP (Disponíveis e Tolerantes a Partições), adotando o modelo de consistência BASE, que prioriza a disponibilidade em detrimento da consistência imediata.
+
+\section{NewSQL: A Harmonia de Dois Mundos}
+
+Para unir a escalabilidade do NoSQL com a interface e as garantias do SQL, surgiram os sistemas NewSQL \cite{10.1145/3003665.3003674}. Dois exemplos proeminentes são:
+\begin{itemize}
+    \item \textbf{Google Spanner:} Um SGBD relacional de código fechado distribuído globalmente que oferece consistência forte, alcançada através de uma combinação de algoritmos de consenso e uma infraestrutura de hardware proprietária (API TrueTime) \cite{10.1145/3035918.3056103}.
+    \item \textbf{FoundationDB:} Um motor de armazenamento chave-valor distribuído com transações ACID estritamente serializáveis, implementado em C++. Ele adota uma filosofia "desacoplada" (\textit{unbundled}), servindo como uma fundação para que outras camadas --- inclusive as relacionais --- sejam construídas sobre ele \cite{10.1145/3448016.3457559}.
+\end{itemize}
+
+\section{A Lacuna e a Proposta do BoreasDB}
+
+A análise do estado da arte revela uma lacuna clara. Enquanto a plataforma BEAM (Erlang/Elixir) provou seu valor para sistemas NoSQL como o Couchbase, sua aplicação na construção de um SGBD Relacional/SQL de forma integrada é um território menos explorado.
+
+É nesta interseção que o BoreasDB se posiciona. Este trabalho não visa competir com os sistemas de produção mencionados, mas sim servir como um estudo de caso arquitetural que responde à seguinte questão: é viável implementar os componentes clássicos de um SGBD relacional sobre a arquitetura de atores, processos leves e tolerância a falhas da plataforma BEAM?
+
+O BoreasDB, portanto, explora uma via alternativa: a construção de um sistema de banco de dados relacional com uma fundação que oferece, por design, um modelo de concorrência mais simples e seguro, e uma resiliência inerente, características do paradigma funcional concorrente.

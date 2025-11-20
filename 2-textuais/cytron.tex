@@ -1,0 +1,169 @@
+\chapter{Cytron}
+
+\section{Conceitos Fundamentais}
+O algoritmo de Cytron baseia-se em propriedades do Grafo de Fluxo de Controle. Embora o conceito de dominância seja comum em cursos de compiladores, 
+a construção eficiente da SSA exige o entendimento de fronteiras de dominância,
+ um conceito introduzido especificamente para resolver o problema de onde colocar as funções $\phi$ 
+ sem explodir o tamanho do código \cite{rastello2022ssa}.
+
+
+\subsection{Dominância}
+Em um CFG, dizemos que um nó $X$ domina um nó $Y$ se todo caminho do nó inicial do programa até $Y$ obrigatoriamente passa por $X$. Se $X \neq Y$, 
+dizemos que $X$ domina estritamente $Y$. O dominador imediato de $Y$, denotado por $idom(Y)$, é o 
+dominador mais próximo de $Y$ no caminho a partir da raiz \cite{cytron1991efficiently}.
+
+\subsection{Fronteira de Dominância }
+Este é o conceito crucial para o algoritmo de Cytron. Intuitivamente, se um nó $X$ domina $Y$, qualquer definição em $X$ é visível em $Y$. 
+No entanto, essa "visibilidade" termina logo que o fluxo de controle sai da região dominada por $X$. 
+É exatamente aí que precisamos das funções $\phi$.
+
+A fronteira de dominância de um nó $X$, denotada por $DF(X)$, é o conjunto de nós $Y$ tal que:
+\begin{enumerate}
+    \item $X$ domina um predecessor de $Y$ (ou seja, existe um caminho que passa por $X$ e chega à entrada de $Y$).
+    \item $X$ não domina estritamente $Y$ (o fluxo pode chegar a $Y$ por outro caminho que não passa por $X$).
+\end{enumerate}
+
+Formalmente, conforme Cytron et al. \cite{cytron1991efficiently}:
+$$DF(X) = \{ Y \mid (\exists P \in Pred(Y))(X \text{ domina } P) \land \neg (X \text{ domina estritamente } Y) \}$$
+
+\section{O Algoritmo}
+O algoritmo pode ser dividido em dois passos principais: a inserção das funções $\phi$ e a renomeação das variáveis.
+
+\subsection{Passo 1: Inserção de Funções $\phi$}
+A ideia central é que se uma variável $v$ é definida em um bloco $X$, uma função $\phi$ para $v$ deve ser inserida em todos os nós pertencentes à 
+Fronteira de Dominância de $X$ ($DF(X)$). 
+Como a inserção de uma função $\phi$ constitui uma nova definição de $v$, 
+o processo deve ser repetido iterativamente para os nós onde as funções $\phi$ foram inseridas.
+
+O algoritmo utiliza a fronteira de dominância iterada ($DF^+$). 
+Para um conjunto de nós de definição $\mathcal{S}$, o conjunto $DF^+(\mathcal{S})$ é o limite da sequência:
+\begin{itemize}
+    \item $DF_1 = DF(\mathcal{S})$
+    \item $DF_{i+1} = DF(S \cup DF_i)$
+\end{itemize}
+
+Para calcular $DF(X)$ eficientemente para todos os nós, Cytron propôs uma abordagem "bottom-up" na árvore de dominadores:
+\lstset{
+    literate=
+    {á}{{\'a}}1
+    {à}{{\`a}}1
+    {ã}{{\~a}}1
+    {â}{{\^a}}1
+    {é}{{\'e}}1
+    {ê}{{\^e}}1
+    {í}{{\'i}}1
+    {ó}{{\'o}}1
+    {õ}{{\~o}}1
+    {ú}{{\'u}}1
+    {ü}{{\"u}}1
+    {ç}{{\c{c}}}1
+}
+
+\begin{lstlisting}[caption={Cálculo das Fronteiras de Dominância (Simplificado)}, label={alg:cytron}, mathescape=true]
+Para cada nó $b$ na travessia pós-ordem da árvore de dominadores:
+    $DF(b) \leftarrow \emptyset$
+    
+    Para cada $y \in Successors(b)$:
+        Se $idom(y) \neq b$:
+            $DF(b) \leftarrow DF(b) \cup \{y\}$
+            
+    Para cada $c \in Children_{DomTree}(b)$:
+        Para cada $w \in DF(c)$:
+            Se $idom(w) \neq b$:
+                $DF(b) \leftarrow DF(b) \cup \{w\}$
+\end{lstlisting}
+
+Após calcular os $DFs$, para cada variável $V$, identificamos a lista de blocos que a definem e inserimos $\phi$ nas fronteiras iteradas desses blocos 
+\cite{rastello2022ssa}.
+
+\subsection{Passo 2: Renomeação de Variáveis}
+Após inserir as funções $\phi$, o código ainda não está em SSA, pois as variáveis têm o mesmo nome. A renomeação garante a propriedade de atribuição única.
+
+O algoritmo de renomeação percorre a Árvore de Dominadores em pré-ordem (top-down). Ele mantém:
+\begin{itemize}
+    \item Um contador para cada variável (para gerar índices $v_1, v_2, \dots$).
+    \item Uma pilha para cada variável, contendo a versão atual válida (a definição que alcança o ponto atual).
+\end{itemize}
+
+Procedimento para cada bloco $B$:
+\begin{enumerate}
+    \item Para cada instrução em $B$ (incluindo $\phi$), renomeie os \textbf{usos} das variáveis substituindo-os pela versão no topo da pilha correspondente.
+    \item Para cada instrução que \textbf{define} uma variável $v$ (incluindo $\phi$), gere um novo nome $v_i$, empilhe $v_i$ e substitua a definição no código.
+    \item Atualize os parâmetros das funções $\phi$ nos blocos sucessores de $B$ no CFG.
+    \item Chame recursivamente o processo para os filhos de $B$ na árvore de dominadores.
+    \item Ao sair de $B$, desempilhe as variáveis definidas em $B$ (restaurando o escopo para o backtracking).
+\end{enumerate}
+
+\section{Exemplo de Funcionamento}
+
+Considere um CFG simples com os nós $\{1, 2, 3, 4, 5, 6\}$ e as arestas:
+$$1 \to 2, \quad 2 \to 3, \quad 2 \to 4, \quad 3 \to 5, \quad 4 \to 5, \quad 5 \to 2, \quad 5 \to 6$$
+Suponha que a variável $x$ seja definida nos nós 1 e 5.
+
+\begin{figure}[h]
+    \centering
+    \begin{tikzpicture}[->,>=stealth',shorten >=1pt,auto,node distance=1.5cm,
+      thick,main node/.style={circle,draw,font=\sffamily\Large\bfseries}]
+    
+      \node[main node] (1) {1};
+      \node[main node] (2) [below of=1] {2};
+      \node[main node] (3) [below left of=2] {3};
+      \node[main node] (4) [below right of=2] {4};
+      \node[main node] (5) [below of=2, node distance=3cm] {5};
+      \node[main node] (6) [below of=5] {6};
+    
+      \path[every node/.style={font=\sffamily\small}]
+        (1) edge node [right] {$x \gets 0$} (2)
+        (2) edge (3)
+            edge (4)
+        (3) edge (5)
+        (4) edge (5)
+        (5) edge [bend right=60] (2)
+            edge node [right] {$x \gets x + 1$} (6);
+    \end{tikzpicture}
+    \caption{Grafo de Fluxo de Controle do Exemplo}
+    \label{fig:cfg}
+\end{figure}
+
+\subsection{Análise de Dominância e Fronteiras}
+\begin{itemize}
+    \item \textbf{Dominadores Imediatos ($idom$):}
+    \begin{itemize}
+        \item $idom(2) = 1$
+        \item $idom(3) = 2$, $idom(4) = 2$
+        \item $idom(5) = 2$ (pois 2 domina tanto 3 quanto 4)
+        \item $idom(6) = 5$
+    \end{itemize}
+    
+    \item \textbf{Cálculo de $DF(X)$:}
+    \begin{itemize}
+        \item $DF(5)$: O sucessor de 5 é 2. O nó 5 não domina estritamente 2 (na verdade 2 domina 5). Logo, $2 \in DF(5)$.
+        \item $DF(3)$: Sucessor 5. Nó 3 não domina 5 (pois 4 é outro caminho). Logo, $5 \in DF(3)$.
+        \item $DF(4)$: Similarmente, $5 \in DF(4)$.
+        \item $DF(2)$: Sucessores 3 e 4 são dominados estritamente por 2. Porém, o "retorno" de 5 chega em 2. Como 2 não domina estritamente a si mesmo, $2 \in DF(2)$ (dependendo da definição estrita, ou o loop back fecha em 2).
+    \end{itemize}
+    Resumindo os pontos críticos: $DF(5) = \{2\}$.
+\end{itemize}
+
+\subsection{Inserção de $\phi$ para a variável $x$}
+A variável $x$ é definida nos nós originais $Defs = \{1, 5\}$.
+\begin{enumerate}
+    \item Calcular $DF(\{1, 5\})$.
+    \item $DF(1) = \emptyset$ (nó raiz domina tudo).
+    \item $DF(5) = \{2\}$.
+    \item Logo, inserimos uma função $\phi$ no nó 2.
+    \item O nó 2 agora contém uma (nova) definição de $x$. Devemos verificar $DF(2)$.
+    \item $DF(2)$ para este grafo com loop costuma incluir o próprio 2 (ou a entrada do loop). Se considerarmos que o fluxo volta para 2 vindo de 5, e 2 domina 5, a fronteira do loop é o cabeçalho. Assim, a inserção em 2 já cobre a convergência do loop.
+\end{enumerate}
+Resultado: Uma função $\phi$ é inserida no início do bloco 2: $x \gets \phi(x, x)$.
+
+\subsection{Renomeação}
+Percorrendo a árvore de dominadores:
+\begin{itemize}
+    \item \textbf{Nó 1:} Define $x_1$. Pilha: $[x_1]$.
+    \item \textbf{Nó 2:} Encontra $\phi$. Gera nova definição $x_2$. Pilha: $[x_1, x_2]$. O $\phi$ se torna $x_2 \gets \phi(?, ?)$.
+    \item \textbf{Nó 5:} (via 3 ou 4). Usa $x$. O topo da pilha é $x_2$. Instrução $x \gets x + 1$ torna-se $x_3 \gets x_2 + 1$. Pilha: $[x_1, x_2, x_3]$.
+    \item Atualização de sucessores de 5: O sucessor é 2. No nó 2, a função $\phi$ tem um argumento vindo de 5. Atualizamos para $x_3$.
+    \item O argumento do $\phi$ em 2 vindo do nó 1 (predecessor original) é atualizado para $x_1$.
+\end{itemize}
+Resultado final no Nó 2: $x_2 \gets \phi(x_1, x_3)$.

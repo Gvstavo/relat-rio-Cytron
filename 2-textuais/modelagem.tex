@@ -1,0 +1,335 @@
+\chapter{Lingua Latina Adaptativa}
+\label{chap:solucao}
+
+Este capítulo apresenta a modelagem do sistema proposto, que aqui chamaremos de \textit{Lingua Latina Adaptativa}.
+A arquitetura de software desta solução é fundamentada na metodologia de design baseada em UML proposta por Koch et al. \cite{koch1999using, koch2001software}. 
+Esta abordagem é ideal para o nosso projeto, pois "trata conteúdos, estrutura e apresentação nos mesmos termos" \cite[p. 2]{koch1999using}, 
+permitindo uma separação clara entre as fases de design.
+
+\section{Design Conceitual e Adaptativo}
+\label{sec:design_conceitual_adaptativo}
+
+O primeiro passo é o design conceitual,
+ cujo "objetivo principal é capturar a semântica do domínio" \cite[p. 6]{koch1999using}. 
+ Para um SHA, este modelo 
+ é estendido para incluir os "aspectos de modelagem do usuário e mecanismos de adaptação baseados em regras" \cite{koch2001software}, 
+ bem como os diferentes atores do sistema.
+
+\begin{figure}[!ht]
+    \caption{Diagrama de classes do design conceitual}
+    \centering
+    \label{fig:conceitual-design-uml}
+    \UCSfigura {}{ 
+        \includegraphics[width=1\textwidth]{figuras/conceitual_tcc.png} 
+    }{
+        \fonte{Autor}
+    }
+\end{figure}
+
+O diagrama de classes UML apresentado na Figura \ref{fig:conceitual-design-uml} 
+representa este modelo conceitual. Ele inclui todos os conceitos que são relevantes para a aplicação e para os diferentes grupos de usuários que foram identificados \cite[p. 6]{koch1999using}.
+ Seguindo a metodologia, as atividades desta etapa consistem em encontrar classes, especificar atributos e operações, definir estruturas hierárquicas \cite[p. 7]{koch1999using}, 
+ resultando no "modelo estrutural orientado a objetos" \cite[p. 2]{koch1999using} do domínio.
+
+No modelo do \textit{Lingua Latina Adaptativa}, a classe \texttt{Usuario} 
+funciona como uma generalização para os dois atores identificados: \texttt{Professor} e \texttt{Aluno}.
+ Esta abordagem permite modelar os atributos e operações comuns (como \texttt{login}, \texttt{nome}, \texttt{senha}) em um único local, 
+ enquanto as especializações capturam as particularidades de cada grupo de usuários.
+
+ O núcleo do domínio do problema é representado pela classe \texttt{ElementoConteudo}.
+  Esta classe age como uma superclasse para todos os tipos de informação que o sistema irá gerenciar, 
+  utilizando a técnica de generalização e especialização. Os tipos específicos de conteúdo, como \texttt{Gramatica}, 
+  \texttt{Prova}, \texttt{Exercicio}, \texttt{Texto} e \texttt{Dicionario}, herdam de \texttt{ElementoConteudo}. 
+  Algumas dessas classes, por sua vez, são também generalizações, como \texttt{Gramatica} (que se divide em \texttt{Morfologia}, \texttt{Fonetica}, etc.) 
+  e \texttt{Texto} (que se divide em \texttt{Didatico} e \texttt{Autoria}).
+
+As associações definem as relações entre essas classes. 
+As mais importantes são as que ligam os usuários ao conteúdo: o \texttt{Professor} Gerencia o \texttt{ElementoConteudo}, 
+e o \texttt{Aluno} Participa dele. 
+Outras associações detalham o domínio, 
+como a ligação entre \texttt{Autoria} e \texttt{Autor}, e \texttt{Dicionario} e \texttt{Palavras}.
+ O modelo também captura recursos multimídia (\texttt{RecursosMultimidia}) que podem ser carregados pelo \texttt{Professor}
+  e associados a um \texttt{ElementoConteudo}, de forma similar ao exemplo do ``Film Assistant'' que modela atributos como áudio e vídeo \cite[p. 7]{koch1999using}.
+
+Crucialmente para um sistema adaptativo, uma associação reflexiva 
+"Pre-requisito" na classe \texttt{ElementoConteudo} modela a dependência entre os próprios conteúdos, 
+uma semântica de domínio vital para a futura modelagem da navegação.
+
+
+\section{Design de Navegação}
+\label{sec:design_navegacao}
+
+O design de navegação é uma etapa crítica 
+e é construído com base no modelo conceitual definido na seção anterior \cite[p. 5]{koch1999using}. 
+O seu objetivo é definir a estrutura da aplicação de hipermídia, descrevendo como a navegação pode ocorrer \cite[p. 2]{koch1999using}.
+
+O resultado desta etapa é um modelo navegacional, que pode ser visto como uma "visão sobre o modelo conceitual" \cite[p. 5]{koch1999using}.
+A metodologia UWE divide este design em dois modelos subsequentes: o Modelo de Classes Navegacional e o Modelo de Estrutura Navegacional \cite[p. 8]{koch1999using}.
+
+\subsection{Modelo de Classes Navegacional}
+\label{sec:modelo_classes_navegacional}
+
+O primeiro passo é o Modelo de Classes Navegacional. 
+Este modelo define uma visão sobre o modelo conceitual que mostra quais classes do domínio poderão ser visitadas
+e quais associações tornar-se-ão links \cite[p. 8]{koch1999using}.
+
+A sua construção envolve duas atividades principais:
+
+\begin{enumerate}
+    \item \textbf{Seleção de Classes:} Classes do modelo conceitual que não são relevantes para a navegação 
+    (ou seja, não terão uma página própria) são eliminadas ou "reduzidas a atributos de outras classes" \cite[p. 9]{koch1999using}.
+    \item \textbf{Definição de Navegabilidade:} A "direção da navegação" é especificada para as associações, 
+    indicando o fluxo que o usuário pode seguir \cite[p. 9]{koch1999using}.
+\end{enumerate}
+
+\begin{figure}[!ht]
+    \caption{Diagrama do modelo navegacional}
+    \centering
+    \label{fig:navegacional-modelo-design-uml}
+    \UCSfigura {}{ 
+        \includegraphics[width=1\textwidth]{figuras/navegacional.png} 
+    }{
+        \fonte{Autor}
+    }
+\end{figure}
+
+Aplicando estes princípios ao Modelo Conceitual do \textit{Lingua Latina Adaptativa}, 
+o Modelo de Classes Navegacional resultante (Figura \ref{fig:navegacional-modelo-design-uml}) tem as seguintes características:
+
+\begin{itemize}
+    \item \textbf{Classes Mantidas:} Todas as classes que representam destinos de navegação 
+    são estereotipadas como \texttt{«navigationalClass»} \cite[p. 9]{koch1999using}. 
+    Isso inclui \texttt{Aluno}, \texttt{Professor}, \texttt{Autor}, \texttt{RecursosMultimidia}, 
+    e todas as subclasses concretas de \texttt{ElementoConteudo} 
+    (\texttt{Morfologia}, \texttt{Fonetica}, \texttt{Sintaxe}, \texttt{Poetica}, \texttt{Prova}, \texttt{Exercicio}, \texttt{Didatico}, \texttt{Autoria}
+     e \texttt{Dicionario}). As classes abstratas (\texttt{Usuario} e \texttt{ElementoConteudo}) 
+     são mantidas para preservar a hierarquia estrutural e as associações polimórficas.
+    
+    \item \textbf{Classes Reduzidas:} A classe \texttt{Palavras} foi identificada como não sendo um nó navegável independente.
+     Ela foi incorporada à classe \texttt{Dicionario} como um "atributo derivado" \cite[p. 9]{koch1999using}, 
+     com a notação \texttt{/palavras: list}. O conteúdo de \texttt{Palavras} (latim, traducao)
+      será, assim, apresentado como parte da página do \texttt{Dicionario}, e a associação "Formado por" foi internalizada.
+    
+    \item \textbf{Definição de Navegabilidade:} O diagrama especifica a direção exata dos links, 
+    substituindo as associações conceituais por setas de navegabilidade. As principais navegações definidas são:
+    \begin{itemize}
+        \item \textbf{\texttt{Aluno} -> \texttt{ElementoConteudo}:} A navegação é unidirecional. O aluno navega para os conteúdos em que "Participa", 
+        mas o inverso não é permitido para proteger a privacidade dos alunos inscritos.
+        
+        \item \textbf{\texttt{Professor} <-> \texttt{ElementoConteudo}:} A navegação é bidirecional. O professor navega para os conteúdos que "Gerencia", 
+        e de um conteúdo, pode-se navegar de volta para o professor responsável.
+        
+        \item \textbf{\texttt{ElementoConteudo} -> \texttt{RecursosMultimidia}:} A navegação é unidirecional, representando o fluxo primário do utilizador, 
+        que acessa o conteúdo e, a partir dele, ao recurso multimídia associado.
+        
+        \item \textbf{\texttt{Autoria} <-> \texttt{Autor}:} A navegação é bidirecional, permitindo uma exploração rica. 
+        O utilizador pode ver o autor de um texto e, da página do autor, ver todos os textos de sua autoria.
+        
+        \item \textbf{\texttt{ElementoConteudo} -> \texttt{Professor}:} O diagrama também define a navegação unidirecional de um conteúdo para o professor 
+        que o "Gerencia", permitindo ao aluno identificar o responsável.
+        
+        \item \textbf{\texttt{ElementoConteudo} <-> \texttt{ElementoConteudo}:} A associação reflexiva "Pre-requisito" foi definida como bidirecional, 
+        permitindo ao aluno navegar de um conteúdo para o(s) seu(s) pré-requisito(s) e vice-versa.
+        
+        \item \textbf{\texttt{RecursosMultimidia} -> \texttt{Professor}:} Permite a navegação de um recurso para o professor que 
+        realizou o \textit{upload}.
+    \end{itemize}
+\end{itemize}
+
+\subsection{Modelo de Estrutura Navegacional}
+\label{sec:modelo_estrutura_navegacional}
+
+Segunda e última etapa do design de navegação. Ele é construído com base no Modelo de Classes Navegacional que acabamos de definir \cite[p. 373]{koch1999using}.
+
+Enquanto o modelo anterior definia quais classes podiam ser visitadas e os links diretos entre elas, 
+este modelo define como esses nós navegacionais são de facto acedidos e organizados do ponto de vista do utilizador \cite[p. 374]{koch1999using}.
+
+Para fazer isto, a metodologia introduz novos elementos de modelo que funcionam como ferramentas de acesso à informação \cite[p. 439]{koch1999using}. 
+Os mais importantes são:
+
+\begin{description}
+    \item[\texttt{navigationalContext}] 
+    É o tipo base. Representa uma sequência simples de nós, 
+    geralmente derivados de uma classe ou de uma associação.
+     O artigo dá o exemplo de "todos os festivais (festivais por evento)" \cite[p. 383]{koch1999using}. 
+     No nosso caso, um exemplo seria "todos os Autores por ordem alfabética".
+
+    \item[\texttt{groupedContext}] 
+    É um contexto mais complexo, definido como uma "sequência de sequências" de nós navegacionais \cite[p. 383]{koch1999using}. 
+    O exemplo dado é "filmes por ator", que denota uma sequência de atores, 
+    onde cada ator, por sua vez, tem uma sequência de filmes em que participou \cite[p. 383]{koch1999using}. 
+    No nosso caso, poderíamos ter "Elementos de Conteúdo por Professor".
+
+    \item[\texttt{filteredContext}:] 
+    Este contexto permite uma seleção dinâmica de elementos que satisfazem uma propriedade específica \cite[p. 383]{koch1999using}. 
+    Esta propriedade é, geralmente, fornecida pelo utilizador através de uma consulta (query) \cite[p. 383]{koch1999using}.
+     Um exemplo seria o resultado da consulta "todos os filmes nomeados para a categoria 'melhor música original' em 1998" \cite{koch1999using}. 
+     No nosso caso, seria o resultado de uma pesquisa no \texttt{Dicionario}.
+    \item Primitivas de Acesso: São as "portas de entrada" para os contextos navegacionais. As principais são:
+    \begin{itemize}
+        \item \texttt{menu}: Um ponto de entrada principal, como uma página inicial (\textit{homepage}).
+        \item \texttt{index}: Permite acesso direto a qualquer elemento de um contexto (ex: uma lista alfabética de todos os \texttt{Autores}) .
+        \item \texttt{query}: 
+        Um formulário de pesquisa que resulta num contexto filtrado (ex: pesquisar um termo no \texttt{Dicionario}).
+        \item \texttt{guidedTour} Dá acesso ao primeiro item de um contexto e permite apenas a navegação sequencial 
+        (seguinte/anterior).
+    \end{itemize}
+\end{description}
+
+\begin{figure}[!ht]
+    \caption{Diagrama do modelo estrutural navegacional}
+    \centering
+    \label{fig:estrutural-design-uml}
+    \UCSfigura {}{ 
+        \includegraphics[width=0.9\textwidth]{figuras/estrutura_navegacional.png} 
+    }{
+        \fonte{Autor}
+    }
+\end{figure}
+O diagrama resultante não é um diagrama de classes, mas sim um Diagrama de Objetos UML \cite[p. 468]{koch1999using}, 
+que mostra como instâncias destas primitivas (um objeto \texttt{mainMenu}, um objeto \texttt{indexAutores}) se ligam aos contextos de navegação.
+
+O Modelo de Estrutura Navegacional resultante para o \textit{Lingua Latina Adaptiva} está ilustrado na Figura \ref{fig:estrutural-design-uml}.
+
+O ponto de partida é o objeto \texttt{«menu»} \texttt{mainMenu}, que fornece o acesso principal às diferentes primitivas de acesso do sistema:
+\begin{itemize}
+    \item \texttt{trilhaAprendizagem (Aluno)}: Um \texttt{«guidedTour»} que representa o caminho de aprendizagem sequencial para o Aluno.
+    \item \texttt{indexConteudo (Professor)}: Um \texttt{«index»} que serve como ponto de entrada de gestão para o Professor.
+    \item \texttt{indexRecursos}: Um \texttt{«index»} para listar todos os recursos multimédia.
+    \item \texttt{indexAutores}: Um \texttt{«index»} para listar todos os autores.
+    \item \texttt{buscaDicionario}: Uma \texttt{«query»} para pesquisar no dicionário.
+\end{itemize}
+
+Cada uma destas primitivas liga-se a um contexto. 
+O \texttt{indexAutores} leva ao \texttt{contextoAutores}; 
+o \texttt{indexRecursos} leva ao \texttt{contextoRecursos}; 
+e o \texttt{buscaDicionario} gera um \texttt{resultadoBusca}.
+
+O núcleo da navegação do conteúdo é modelado pelo pacote \texttt{ConteudoContexts}. O acesso a este pacote é dividido por papel:
+\begin{itemize}
+    \item O \texttt{trilhaAprendizagem (Aluno)} (\texttt{«guidedTour»}) liga-se ao pacote, dando acesso ao \texttt{contextoSequencial} (\texttt{«navigationalContext»}). Isto força o aluno a seguir a ordem dos pré-requisitos, conforme definido no modelo de classes navegacional.
+    \item O \texttt{indexConteudo (Professor)} (\texttt{«index»}) liga-se ao \texttt{contextoPorTipo}, permitindo ao professor ver os conteúdos agrupados (Provas, Exercícios, etc.).
+\end{itemize}
+
+Finalmente, dentro do pacote \texttt{ConteudoContexts}, estão modeladas as primitivas de mudança de contexto. 
+Estas (como \texttt{verAutorDoTexto}, \texttt{verProfessorDoConteudo} e \texttt{verRecursoDoConteudo}) 
+são objetos \texttt{«index»} que permitem ao utilizador, 
+enquanto está num contexto de conteúdo (como o \texttt{contextoSequencial}), 
+navegar para outros contextos externos (como \texttt{contextoAutores} ou \texttt{contextoRecursos}).
+
+
+
+
+Este diagrama de objetos, portanto, não mostra as classes, mas sim a "arquitetura da informação" do site, conectando os menus, 
+índices e tours aos agrupamentos de conteúdo que eles apresentam.
+
+\section{Design de Apresentação}
+
+
+A etapa final do processo de design é o Design de Apresentação (\textit{Presentational Design}) \cite{koch1999using}. 
+O seu objetivo é modelar uma "interface de utilizador abstrata" \cite{koch1999using}. 
+Esta etapa é construída com base no Modelo de Estrutura Navegacional (Seção \ref{sec:modelo_estrutura_navegacional}),
+ definindo "a forma como os nós navegacionais irão aparecer" e "quais objetos da interface do utilizador ativarão a navegação" \cite[p. 879]{koch1999using}.
+
+Esta abordagem, em conformidade com a metodologia UWE, 
+segue a separação de interesses, definindo a "forma como os nós navegacionais irão aparecer" 
+e "quais objetos da interface do utilizador ativarão a navegação" 
+e as transformações que ocorrem \cite[p. 879]{koch1999using}. 
+O Design de Apresentação é dividido em dois modelos subsequentes \cite{koch1999using}:
+
+\begin{enumerate}
+    \item \textbf{Modelo de Apresentação Estático:} Descreve a estrutura da interface do utilizador, 
+    ou seja, "como as interfaces de utilizador são construídas" através de diagramas de composição.
+    \item \textbf{Modelo de Apresentação Dinâmico:} Descreve o comportamento dos objetos da interface,
+     usando Diagramas de Estado UML , para modelar a resposta a eventos do utilizador.
+\end{enumerate}
+
+\subsection{Modelo de Apresentação Estático}
+\label{sec:modelo_apresentacao_estatico}
+
+O Modelo de Apresentação Estático define "como os nós navegacionais são apresentados ao utilizador" \cite{koch1999using}. 
+A técnica de modelagem utilizada é o diagrama de composição UML, que descreve a interface como uma composição de 
+"objetos de interface de utilizador" \cite{koch1999using}.
+
+Tais objetos podem ser primitivos ou compostos por outros objetos \cite{koch1999using}. 
+A metodologia define um conjunto de estereótipos para estes objetos 
+,sendo os principais utilizados no nosso modelo:
+
+
+\begin{itemize}
+    \item \texttt{«presentationalObject»}: O contentor principal que se baseia num nó navegacional.
+    \item \texttt{«anchor»}: Uma "área clicável" que é o ponto de partida para a navegação.
+    \item \texttt{«anchoredCollection»}: Uma coleção de \texttt{«anchor»}.
+    \item \texttt{«text»}: Um bloco de texto \cite[p. 909]{koch1999using}.
+    \item \texttt{«audio»}: Um objeto multimédia de áudio.
+    \item \texttt{«button»}: Uma área clicável para uma ação interna (como submeter um formulário).
+    \item \texttt{«form»}: Usado para solicitar informação ao utilizador.
+    \item \texttt{«collection»}: Um conjunto de outros objetos de interface.
+\end{itemize}
+
+\begin{figure}[!ht]
+    \caption{Diagrama do modelo estrutural de apresentação}
+    \centering
+    \label{fig:estrutural-presentation-uml}
+    \UCSfigura {}{ 
+        \includegraphics[width=0.9\textwidth]{figuras/structure_model_presentation.png} 
+    }{
+        \fonte{Autor}
+    }
+\end{figure}
+
+%O objeto \texttt{MainMenu} é um \texttt{«presentationalObject»} 
+%que é composto por uma \texttt{«anchoredCollection»} chamada \texttt{ItemsMenu}. 
+%Esta coleção, por sua vez, agrupa os \texttt{«anchor»}s (links) principais da aplicação: "Recursos", "Busca", "Autores", "Conteudo" e "Trilha".
+
+%O objeto \texttt{Dicionario} (baseado na primitiva \texttt{buscaDicionario})
+% é composto por um \texttt{«form»} (\texttt{formularioBusca}) 
+% que contém um campo \texttt{«text»} (\texttt{campoBusca}) e um \texttt{«button»} (\texttt{btnSubmit}). 
+% De forma similar, o \texttt{Exercicio} é composto por `«text»` e `«form»` para a submissão de respostas.
+
+%O \textit{template} mais importante é o \texttt{ItemDeConteudo}. 
+%Este \texttt{«presentationalObject»} 
+%serve como base para a apresentação de vários elementos da trilha de aprendizagem. 
+%Ele é composto por:
+%\begin{itemize}
+%    \item Uma \texttt{«collection»} (\texttt{detalhesConteudo}) que agrupa os dados do nó (o \texttt{«text»} do \texttt{titulo} e \texttt{descricao}, 
+%    e o \texttt{«audio»} da \texttt{pronuncia}).
+%    \item Botões de navegação sequencial (\texttt{«button»} \texttt{anterior} e \texttt{proximo}), 
+%    que implementam a navegação do \texttt{«guidedTour»} \texttt{TrilhaAprendizagem}.
+%    \item \texttt{«anchoredCollection»}s (\texttt{linksRecurso}, \texttt{linksProfessor}, \texttt{linksAutor}) 
+%    que apresentam os links para mudança de contexto, conforme definido em \texttt{ConteudoContexts}.
+%\end{itemize}
+
+\subsection{Modelo de Apresentação Dinâmico}
+
+Enquanto o modelo estático define o layout,
+ o modelo dinâmico descreve o "comportamento dos objetos de apresentação".
+  Ele especifica como a interface reage a eventos externos  ou eventos internos. 
+  A metodologia utiliza Diagramas de EstadoUML para modelar esta dinâmica \cite{koch1999using}.
+
+A Figura \ref{fig:uml_dynamic_lesson} modela o ciclo de vida de um \texttt{ElementoConteudo} (como uma lição de morfologia) 
+na interface do aluno, ilustrando a interação entre o aluno e o motor de adaptação.
+
+\begin{figure}[!ht]
+    \caption{Modelo de Apresentação Dinâmico}
+    \centering
+    \label{fig:uml_dynamic_lesson}
+    \UCSfigura {}{
+        \includegraphics[width=1.0\textwidth]{figuras/Statechart_LessonFlow.png}
+    }{
+        \fonte{Autor}
+    }
+\end{figure}
+
+O fluxo de apresentação para um aluno, conforme a Figura \ref{fig:uml_dynamic_lesson}, segue os seguintes estados e transições:
+
+\begin{itemize}
+    \item \textbf{Estado Inicial (Lesson Locked):} Por padrão, um \texttt{ElementoConteudo} está no estado \texttt{Lesson Locked} (Lição Bloqueada). O aluno pode ver o título, mas não pode acessá-lo.
+    \item \textbf{Transição (Adaptação):} O sistema (Modelo de Adaptação) dispara um evento interno \texttt{PrerequisitesMet} (Pré-requisitos Cumpridos) assim que o Modelo de Usuário (`Conhecimento`) indica que o aluno dominou os conceitos necessários. Isso move a lição para o estado \texttt{Lesson Unlocked} (Lição Desbloqueada). Na interface, isso pode ser representado pela técnica de \textit{anotação adaptativa} (ex: o link muda de cinza para azul).
+    \item \textbf{Transição (Interação):} Um evento externo \texttt{UserClicksLink} (disparado pelo aluno) move o sistema para o estado \texttt{Reading Content} (Lendo Conteúdo).
+    \item \textbf{Estado (Reading Content):} Este é um superestado. Enquanto o aluno está nesta página, um evento interno de tempo (\texttt{TimeOnPage > 1min}) dispara uma ação interna (`Update User Model [Status: 'Lido']`) que atualiza o Modelo de Usuário sem mudar o estado visível.
+    \item \textbf{Transição (Avaliação):} Quando o aluno aciona o evento externo \texttt{UserClicksExercise}, o sistema transita para o estado \texttt{Solving Exercise} (Resolvendo Exercício).
+    \item \textbf{Transição (Remediação ou Sucesso):} A partir do estado de exercício, existem dois caminhos. Se o aluno disparar \texttt{UserSubmitsWrong} (Resposta Errada), o sistema o retorna ao estado \texttt{Reading Content}, forçando uma revisão. Se o aluno disparar \texttt{UserSubmitsCorrect} (Resposta Correta), o sistema move a lição para seu estado final, \texttt{Lesson Complete} (Lição Concluída), e o Modelo de Usuário é atualizado para "dominado".
+\end{itemize}
+
+Este diagrama de estado demonstra como o comportamento da interface é governado por uma combinação de eventos externos do usuário e eventos internos do motor de adaptação \cite{koch1999using}, garantindo um fluxo pedagógico controlado.
